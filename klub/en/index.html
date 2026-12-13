@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FK Tři Duby: fixtures, table and recruitment (demo website)</title>
+<meta name="description" content="Demo website of the football club FK Tři Duby: next match with a countdown, results, league table, squad and recruitment of children. All the data is fictional.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:ital,wght@0,600;0,800;1,600;1,800&family=Saira:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1037C4;--yellow:#FFD60A;--ink:#0C1433;--line:#D6DCF5;--win:#1B8A4B;--loss:#C9302C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 1.0625rem/1.55 "Saira",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3{font-family:"Saira Extra Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.on-blue :focus-visible{outline-color:var(--yellow)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.on-blue{background:var(--blue);color:#fff}
+.on-blue a{color:#fff}
+
+header{text-align:center;padding:1rem 1rem 0}
+.club{font:800 2rem/1 "Saira Extra Condensed",sans-serif;font-style:italic}
+nav ul{list-style:none;margin:.25rem 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 .7rem;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+
+.hero{padding:.5rem 1rem 6.5rem;text-align:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 3.5rem),0 100%)}
+[role=tablist]{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
+[role=tab]{min-height:44px;padding:0 1.1rem;font:800 1.5rem/1 "Saira Extra Condensed",sans-serif;background:transparent;color:#fff;border:2px solid #fff;border-radius:0;cursor:pointer}
+[role=tab][aria-selected=true]{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+.hero h1{font-size:clamp(1.6rem,4vw,2.2rem);font-style:italic;margin-bottom:1rem}
+.board{max-width:62rem;margin:0 auto;border:4px solid #fff;padding:1.25rem 1rem;display:grid;gap:1rem;align-items:center}
+.side small{display:block;font-weight:600}
+.side b{display:block;font:800 clamp(2.4rem,7vw,4.2rem)/1 "Saira Extra Condensed",sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
+.time{display:inline-block;background:var(--yellow);color:var(--ink);padding:.1em .35em;font:800 clamp(4rem,13vw,7.5rem)/1 "Saira Extra Condensed",sans-serif;transform:skewX(-8deg)}
+.when{font:600 1.5rem/1.2 "Saira Extra Condensed",sans-serif;margin-top:.5rem}
+.where{margin:0}
+@media (min-width:700px){.board{grid-template-columns:1fr auto 1fr;padding:2rem 1.5rem}}
+.count{font:800 clamp(1.8rem,5vw,3rem)/1.1 "Saira Extra Condensed",sans-serif;font-style:italic;color:var(--yellow);margin:1.5rem 0 .5rem}
+.plain{margin:0;font-size:1.125rem}
+
+main{max-width:68rem;margin:0 auto;padding:0 1rem}
+section{padding:2.5rem 0}
+h2{font-size:clamp(2.2rem,6vw,3.2rem);font-style:italic;color:var(--blue);margin-bottom:1rem}
+.btn{min-height:44px;padding:0 1.25rem;font:600 1rem "Saira",sans-serif;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:0;cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff}
+.bar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+
+.strip{display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;position:relative;padding:0 0 .75rem;margin:0;list-style:none}
+.strip>li{flex:0 0 11rem;scroll-snap-align:start;border:2px solid var(--line);padding:.75rem;display:flex;flex-direction:column;gap:.15rem}
+.strip>li.next{background:var(--yellow);border-color:var(--ink)}
+.strip .k{font-weight:600}
+.strip .opp{font-weight:600;line-height:1.25}
+.strip .sc{font:800 2.6rem/1 "Saira Extra Condensed",sans-serif;display:flex;align-items:baseline;gap:.5rem;margin-top:auto}
+.strip .sc i{font:800 1.1rem "Saira",sans-serif;font-style:normal}
+.V{color:var(--win)}.P{color:var(--loss)}.R{color:var(--ink)}
+.strip .tm{font:800 2.2rem/1 "Saira Extra Condensed",sans-serif;margin-top:auto}
+.flag{font-weight:600;background:var(--ink);color:#fff;padding:0 .4rem;align-self:flex-start}
+[hidden]{display:none!important}
+
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-weight:600;padding-bottom:.5rem}
+th,td{padding:.6rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+thead th{border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl td.n,.tbl th.n{font-family:"Saira Extra Condensed",sans-serif;font-size:1.35rem;font-weight:600}
+.tbl tr.me{background:var(--yellow)}
+.tbl tr.me td,.tbl tr.me th{border-bottom-color:var(--ink)}
+.tbl td.pts{font-weight:800}
+.tblwrap{overflow-x:auto}
+@media (max-width:559px){.opt{display:none}}
+
+.squad{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 1.5rem}
+.squad li{display:flex;align-items:center;gap:.75rem;min-height:44px;padding:.35rem 0;border-bottom:1px solid var(--line)}
+.squad b{flex:0 0 2.6rem;font:800 2rem/1 "Saira Extra Condensed",sans-serif;color:var(--blue);text-align:right;transform:skewX(-8deg)}
+.squad span{font-weight:600}
+.squad em{margin-left:auto;font-style:normal}
+.coach{font-weight:600;margin:0}
+
+.facts{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:0 0 2rem}
+.facts div{border:2px solid var(--blue);padding:.9rem 1rem}
+.facts dt{font-weight:600}
+.facts dd{margin:0;font:800 1.9rem/1.1 "Saira Extra Condensed",sans-serif;color:var(--blue)}
+.facts dd.s{font:400 1.0625rem/1.4 "Saira",sans-serif;color:var(--ink)}
+form{max-width:34rem;margin:0 auto;display:grid;gap:1rem}
+label,.lbl{font-weight:600;display:block;margin-bottom:.25rem}
+input[type=text],input[type=tel],select{width:100%;min-height:48px;padding:.5rem .75rem;font:400 1rem "Saira",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0}
+[aria-invalid=true]{border-color:var(--loss)!important}
+.err{color:var(--loss);font-weight:600;margin:.25rem 0 0;min-height:0}
+.chk{display:flex;gap:.75rem;align-items:flex-start;font-weight:400}
+.chk input{flex:0 0 1.5rem;width:1.5rem;height:1.5rem;margin:.1rem 0 0;accent-color:var(--blue)}
+.thanks{max-width:34rem;margin:0 auto;border:2px solid var(--ink);background:var(--yellow);padding:1.25rem;font-weight:600}
+.contact address{font-style:normal}
+.contact a{display:inline-block;padding:.5rem 0}
+
+footer{padding:5rem 1rem 2rem;text-align:center;clip-path:polygon(0 3rem,100% 0,100% 100%,0 100%);margin-top:2rem}
+footer p{max-width:44rem;margin:0 auto}
+footer a{display:inline-block;padding:.6rem 0}
+</style>
+</head>
+<body>
+<div class="on-blue">
+<header>
+  <div class="club">FK Tři Duby</div>
+  <nav aria-label="Main menu"><ul>
+    <li><a href="#zapasy">Fixtures</a></li>
+    <li><a href="#tabulka">Table</a></li>
+    <li><a href="#tym">Team</a></li>
+    <li><a href="#nabor">Join us</a></li>
+    <li><a href="#kontakt">Contact</a></li>
+  </ul></nav>
+</header>
+<div class="hero">
+  <div role="tablist" aria-label="Choose a team" id="tabs"></div>
+  <div id="board" role="tabpanel">
+    <h1 id="h1"></h1>
+    <div class="board" id="boardgrid"></div>
+    <p class="count"><span id="cd" aria-live="off"></span></p>
+    <p class="plain" id="plain"></p>
+  </div>
+</div>
+</div>
+
+<main>
+<section id="zapasy" aria-labelledby="hz">
+  <h2 id="hz">Fixtures and results</h2>
+  <div class="bar">
+    <button class="btn" type="button" id="prev">Previous</button>
+    <button class="btn" type="button" id="nextb">Next</button>
+    <button class="btn" type="button" id="tog" aria-expanded="false" aria-controls="list">Show as a list</button>
+  </div>
+  <ul class="strip" id="strip" tabindex="0" role="region" aria-label="Fixtures for the season, scroll with the arrow keys"></ul>
+  <div class="tblwrap" id="list" hidden></div>
+</section>
+
+<section id="tabulka" aria-labelledby="ht">
+  <h2 id="ht">Table</h2>
+  <table class="tbl" id="tbl"></table>
+</section>
+
+<section id="tym" aria-labelledby="hy">
+  <h2 id="hy">Team</h2>
+  <ul class="squad" id="squad"></ul>
+  <p class="coach" id="coach"></p>
+</section>
+
+<section id="nabor" aria-labelledby="hn">
+  <h2 id="hn"></h2>
+  <dl class="facts">
+    <div><dt>Training</dt><dd>Tuesday and Thursday 16:30–18:00</dd></div>
+    <div><dt>Bring</dt><dd class="s">Sports clothes, football boots or trainers and a bottle of water. We provide the balls and kits.</dd></div>
+    <div><dt>First month</dt><dd>free</dd></div>
+  </dl>
+  <form id="form" novalidate>
+    <div><label for="f-dite">Child's name</label><input type="text" id="f-dite" name="dite" autocomplete="off" aria-describedby="e-dite"><p class="err" id="e-dite"></p></div>
+    <div><label for="f-rok">Year of birth</label><select id="f-rok" name="rok" aria-describedby="e-rok"></select><p class="err" id="e-rok"></p></div>
+    <div><label for="f-rodic">Parent's name</label><input type="text" id="f-rodic" name="rodic" autocomplete="name" aria-describedby="e-rodic"><p class="err" id="e-rodic"></p></div>
+    <div><label for="f-tel">Phone</label><input type="tel" id="f-tel" name="tel" autocomplete="tel" aria-describedby="e-tel"><p class="err" id="e-tel"></p></div>
+    <div><label class="chk"><input type="checkbox" id="f-souhlas" aria-describedby="e-souhlas"><span>I agree to my personal data being processed to handle the application</span></label><p class="err" id="e-souhlas"></p></div>
+    <div><button class="btn" type="submit">Sign up for a trial session</button></div>
+  </form>
+</section>
+
+<section id="kontakt" class="contact" aria-labelledby="hk">
+  <h2 id="hk">Contact</h2>
+  <address>
+    Tři Duby ground, Sportovní 1<br>
+    Secretary: <a href="tel:+420123456789">123 456 789</a><br>
+    Email: <a href="mailto:klub@fktriduby.example">klub@fktriduby.example</a>
+  </address>
+</section>
+</main>
+
+<footer class="on-blue">
+  <p>Demo website. The club, players and results are fictional, and applications are not sent anywhere. Designed and built by <a href="https://mareksrajer.cz/en/">Marek Šrajer</a>.</p>
+</footer>
+
+<script>
+(function(){
+var CLUB='FK Tři Duby';
+var TEAMS=[
+ {id:'muzi',name:'Men A',day:6,h:16,m:30,coach:'Karel V.',
+  opps:['Sokolí Lhota','Dlouhá Ves B','Horní Mlýny','Jestřábí','Kamenný Újezd'],
+  names:['Petr N.','Jan K.','Martin D.','Tomáš H.','Lukáš B.','Ondřej S.','David M.','Michal P.','Jakub R.','Filip Z.','Václav T.','Radek F.','Adam L.','Pavel C.']},
+ {id:'dorost',name:'Juniors',day:0,h:10,m:0,coach:'Jiří M.',
+  opps:['Lipová','Dolní Habrovice','Vrbka','Studený Důl','Zálesí'],
+  names:['Matyáš K.','Vojtěch N.','Daniel P.','Šimon B.','Dominik H.','Patrik S.','Marek L.','Štěpán D.','Kryštof R.','Samuel T.','Denis F.','Erik M.','Nikolas Z.','Ladislav V.']},
+ {id:'zaci',name:'Younger youth',day:6,h:9,m:30,coach:'Pavel S.',
+  opps:['Rybníky','Kozí Hora','Černý Potok','Bukovec','Břízky'],
+  names:['Tobiáš N.','Adéla K.','Jonáš B.','Eliška P.','Max H.','Filip D.','Anežka S.','Vít M.','Matěj R.','Nela T.','Oliver F.','Sofie L.','Jáchym Z.','David V.']}
+];
+var POS=[['Goalkeeper',1],['Goalkeeper',12],['Defender',2],['Defender',3],['Defender',4],['Defender',5],['Midfielder',6],['Midfielder',8],['Midfielder',10],['Midfielder',7],['Midfielder',11],['Forward',9],['Forward',14],['Forward',17]];
+var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var WDA=WD;
+var WDS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,1274126177);h^=h>>>16;return h>>>0}
+function goals(seed){return hash(seed)%6}
+function pad(n){return n<10?'0'+n:''+n}
+function fd(d){return d.getDate()+' '+MON[d.getMonth()]}
+function ft(d){return d.getHours()+':'+pad(d.getMinutes())}
+function plural(n,a,b){return n+' '+(n===1?a:b)}
+function res(gf,ga){return gf>ga?'V':(gf<ga?'P':'R')}
+var RES_WORD={V:'win',R:'draw',P:'loss'};
+var RES_LET={V:'W',R:'D',P:'L'};
+
+function season(t,now){
+  var first=new Date(now);first.setHours(t.h,t.m,0,0);
+  first.setDate(first.getDate()+(t.day-now.getDay()+7)%7);
+  if(first<=now)first.setDate(first.getDate()+7);
+  var out=[];
+  for(var r=1;r<=10;r++){
+    var d=new Date(first);d.setDate(d.getDate()+(r-7)*7);
+    var m={r:r,d:d,opp:t.opps[(r-1)%5],home:r%2===1,past:r<=6};
+    if(m.past){m.gf=goals(t.id+r+'f');m.ga=goals(t.id+r+'a')}
+    out.push(m);
+  }
+  return out;
+}
+
+function table(t,matches){
+  var names=[CLUB].concat(t.opps),s={};
+  names.forEach(function(n){s[n]={n:n,z:0,v:0,r:0,p:0,gf:0,ga:0,b:0}});
+  function add(a,b,ga,gb){
+    [[a,ga,gb],[b,gb,ga]].forEach(function(x){
+      var o=s[x[0]];o.z++;o.gf+=x[1];o.ga+=x[2];
+      if(x[1]>x[2]){o.v++;o.b+=3}else if(x[1]<x[2])o.p++;else{o.r++;o.b++}
+    });
+  }
+  matches.forEach(function(m){if(m.past)add(CLUB,m.opp,m.gf,m.ga)});
+  // others play each other: opp0 vs all, all pairs among 1-4, pairs 1-2 and 3-4 twice, so everyone has 6 games
+  var pairs=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4],[1,2],[3,4]];
+  pairs.forEach(function(p,i){add(t.opps[p[0]],t.opps[p[1]],goals(t.id+'x'+i+'a'),goals(t.id+'x'+i+'b'))});
+  return names.map(function(n){return s[n]}).sort(function(a,b){
+    return b.b-a.b||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.n.localeCompare(b.n,'cs');
+  });
+}
+
+var cur=0,matches,next,tickT;
+var $=function(id){return document.getElementById(id)};
+
+function renderBoard(t){
+  var home=next.home,d=next.d;
+  $('board').setAttribute('aria-labelledby','tab'+cur);
+  $('h1').textContent='Next match: '+t.name;
+  var us=CLUB,them=next.opp;
+  $('boardgrid').innerHTML=
+    '<div class="side"><small>Home</small><b>'+(home?us:them)+'</b></div>'+
+    '<div><span class="time">'+ft(d)+'</span><div class="when">'+WD[d.getDay()]+' '+fd(d)+'</div><p class="where">'+(home?'Tři Duby ground':them+' ground')+'</p></div>'+
+    '<div class="side"><small>Away</small><b>'+(home?them:us)+'</b></div>';
+  $('plain').textContent='We play on '+WDA[d.getDay()]+' '+fd(d)+' at '+ft(d)+' '+(home?'at home':'away')+'. Opponent: '+them+'.';
+  countdown();
+}
+
+function countdown(){
+  var diff=next.d-new Date();
+  if(diff<=0){select(cur);return}
+  var mins=Math.floor(diff/60000),days=Math.floor(mins/1440),hrs=Math.floor(mins%1440/60),mn=mins%60,parts=[];
+  if(days)parts.push(plural(days,'day','days'));
+  if(hrs||!days)parts.push(plural(hrs,'hour','hours'));
+  if(!days)parts.push(plural(mn,'minute','minutes'));
+  $('cd').textContent='Kick-off in '+parts.join(' ');
+}
+
+function renderStrip(){
+  $('strip').innerHTML=matches.map(function(m){
+    var isNext=m===next,body;
+    if(m.past){
+      var l=res(m.gf,m.ga);
+      body='<span class="sc">'+m.gf+':'+m.ga+' <i class="'+l+'"><span aria-hidden="true">'+RES_LET[l]+'</span><span class="sr">'+RES_WORD[l]+'</span></i></span>';
+    }else body='<span class="tm">'+ft(m.d)+'</span>';
+    return '<li'+(isNext?' class="next" aria-current="true"':'')+'>'+
+      (isNext?'<span class="flag">Next match</span>':'')+
+      '<span class="k">Round '+m.r+', '+WDS[m.d.getDay()]+' '+fd(m.d)+'</span>'+
+      '<span class="opp">'+(m.home?'Home':'Away')+' against '+m.opp+'</span>'+body+'</li>';
+  }).join('');
+  var li=$('strip').querySelector('.next');
+  $('strip').scrollLeft=li.offsetLeft-$('strip').offsetLeft-8;
+}
+
+function renderList(t){
+  $('list').innerHTML='<table><caption>All rounds, '+t.name+'</caption><thead><tr><th scope="col" class="n">Round</th><th scope="col">Date</th><th scope="col">Time</th><th scope="col">Opponent</th><th scope="col">Ground</th><th scope="col">Result</th></tr></thead><tbody>'+
+  matches.map(function(m){
+    var r=m.past?m.gf+':'+m.ga+' ('+RES_WORD[res(m.gf,m.ga)]+')':(m===next?'Next match':'Not played');
+    if(!m.past&&m!==next)r='Not played yet';
+    return '<tr><td class="n">'+m.r+'</td><td>'+WDS[m.d.getDay()]+' '+fd(m.d)+'</td><td>'+ft(m.d)+'</td><td>'+m.opp+'</td><td>'+(m.home?'Tři Duby ground':m.opp+' ground')+'</td><td>'+r+'</td></tr>';
+  }).join('')+'</tbody></table>';
+}
+
+function renderTable(t){
+  var rows=table(t,matches);
+  $('tbl').innerHTML='<caption>League table, '+t.name+', after 6 rounds played</caption>'+
+  '<thead><tr><th scope="col" class="n">Pos</th><th scope="col">Team</th><th scope="col" class="n">P</th><th scope="col" class="n opt">W</th><th scope="col" class="n opt">D</th><th scope="col" class="n opt">L</th><th scope="col" class="n">Goals</th><th scope="col" class="n">Pts</th></tr></thead><tbody>'+
+  rows.map(function(o,i){
+    return '<tr'+(o.n===CLUB?' class="me"':'')+'><td class="n">'+(i+1)+'.</td><th scope="row">'+o.n+'</th><td class="n">'+o.z+'</td><td class="n opt">'+o.v+'</td><td class="n opt">'+o.r+'</td><td class="n opt">'+o.p+'</td><td class="n">'+o.gf+':'+o.ga+'</td><td class="n pts">'+o.b+'</td></tr>';
+  }).join('')+'</tbody>';
+}
+
+function renderSquad(t){
+  $('squad').innerHTML=POS.map(function(p,i){return {n:p[1],pos:p[0],name:t.names[i]}})
+    .sort(function(a,b){return a.n-b.n}).map(function(p){
+    return '<li><b>'+p.n+'</b><span>'+p.name+'</span><em>'+p.pos+'</em></li>';
+  }).join('');
+  $('coach').textContent='Coach: '+t.coach;
+}
+
+function select(i,focus){
+  cur=i;var t=TEAMS[i];
+  [].forEach.call($('tabs').children,function(b,j){
+    b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1;
+  });
+  if(focus)$('tabs').children[i].focus();
+  matches=season(t,new Date());
+  next=matches.filter(function(m){return !m.past})[0];
+  renderBoard(t);renderStrip();renderList(t);renderTable(t);renderSquad(t);
+}
+
+// tabs
+$('tabs').innerHTML=TEAMS.map(function(t,i){
+  return '<button type="button" role="tab" id="tab'+i+'" aria-controls="board" aria-selected="false">'+t.name+'</button>';
+}).join('');
+$('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('[role=tab]');if(b)select([].indexOf.call($('tabs').children,b));
+});
+$('tabs').addEventListener('keydown',function(e){
+  var n=TEAMS.length,k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key],i;
+  if(k)i=(cur+k+n)%n;else if(e.key==='Home')i=0;else if(e.key==='End')i=n-1;else return;
+  e.preventDefault();select(i,true);
+});
+
+// strip buttons and list toggle
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function scrollStrip(dir){$('strip').scrollBy({left:dir*$('strip').clientWidth*.8,behavior:reduce.matches?'auto':'smooth'})}
+$('prev').addEventListener('click',function(){scrollStrip(-1)});
+$('nextb').addEventListener('click',function(){scrollStrip(1)});
+$('tog').addEventListener('click',function(){
+  var open=$('list').hidden;
+  $('list').hidden=!open;
+  this.setAttribute('aria-expanded',open);
+  this.textContent=open?'Hide the list':'Show as a list';
+});
+
+// recruitment
+var y=new Date().getFullYear();
+$('hn').textContent='We are looking for boys and girls born between '+(y-11)+' and '+(y-7);
+$('f-rok').innerHTML='<option value="">Choose a year</option>'+[11,10,9,8,7].map(function(k){return '<option>'+(y-k)+'</option>'}).join('');
+var checks=[
+ ['f-dite','e-dite',function(v){return v.trim()?'':'Please enter the child\'s name.'}],
+ ['f-rok','e-rok',function(v){return v?'':'Please choose the year of birth.'}],
+ ['f-rodic','e-rodic',function(v){return v.trim()?'':'Please enter the parent\'s name.'}],
+ ['f-tel','e-tel',function(v){
+   if(!v.trim())return 'Please enter a phone number, for example 123 456 789.';
+   var d=v.replace(/[\s-]/g,'').replace(/^(\+|00)420/,'');
+   return /^\d{9}$/.test(d)?'':'The phone number should have 9 digits, optionally with the +420 prefix.';
+ }]
+];
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();var bad=null;
+  checks.forEach(function(c){
+    var el=$(c[0]),msg=c[2](el.value);
+    $(c[1]).textContent=msg;el.setAttribute('aria-invalid',!!msg);
+    if(msg&&!bad)bad=el;
+  });
+  var s=$('f-souhlas'),sm=s.checked?'':'We cannot process the application without your consent.';
+  $('e-souhlas').textContent=sm;s.setAttribute('aria-invalid',!!sm);
+  if(sm&&!bad)bad=s;
+  if(bad){bad.focus();return}
+  var p=document.createElement('p');p.className='thanks';p.tabIndex=-1;p.setAttribute('role','status');
+  p.textContent='Thank you, your application would be sent now. This is a demo website, so nothing was sent.';
+  this.replaceWith(p);p.focus();
+});
+
+select(0);
+setInterval(countdown,60000);
+})();
+</script>
+</body>
+</html>
