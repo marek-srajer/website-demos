@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubovka, solid oak furniture (demo online shop)</title>
+<meta name="description" content="Demo online shop of a Czech maker of solid oak furniture: filter, sorting, product detail, basket and order form. The shop is fictional.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A25;--muted:#4A5851;--moss:#2E6B4E;--moss-d:#245A41;--leaf:#DDEBE2;--mist:#F3F1EC;--line:#E3E0D8;--honey:#F2C14E;--amber:#8A5A00;--err:#B3261E}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:5.5rem}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#fff;color:var(--ink);font:400 1rem/1.55 "Figtree",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--moss)}
+:focus-visible{outline:3px solid var(--moss);outline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.15;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.25rem;border:1px solid var(--moss);background:var(--moss);color:#fff;font-weight:700;border-radius:999px;text-decoration:none}
+.btn:hover{background:var(--moss-d)}
+.btn.ghost{background:#fff;color:var(--moss)}
+.btn.ghost:hover{background:var(--leaf)}
+@media(prefers-reduced-motion:no-preference){.btn:active,.pill:active,.qty button:active{transform:scale(.97)}}
+/* header */
+header.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem;padding:.35rem 1rem;background:#fff;box-shadow:0 1px 14px rgba(30,42,37,.1)}
+.brand{font-weight:700;font-size:1.4rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap}
+.top nav a,.tel{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;font-weight:500;color:var(--ink);text-decoration:none}
+.top nav a:hover,.tel:hover{color:var(--moss);text-decoration:underline}
+.hr{display:flex;align-items:center;gap:.5rem}
+@media(max-width:900px){header.top{gap:0 .5rem}.top nav{order:3;flex-basis:100%;margin:0 -.6rem}}
+@media(max-width:480px){.tel{display:none}}
+/* hero */
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(26rem,38vw,34rem);background:var(--mist)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-in{position:relative;max-width:min(30rem,38%);padding:2.5rem 0 2.5rem clamp(1rem,5vw,4.5rem)}
+.badge{display:inline-block;margin:0 0 1rem;padding:.3rem .9rem;background:var(--honey);color:var(--ink);font-weight:700;font-size:.9rem;border-radius:999px}
+h1{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:700;margin-bottom:1rem}
+.hero p.lead{margin:0 0 1.5rem;font-size:1.1rem}
+@media(max-width:900px){
+ .hero{display:block;min-height:0;background:#fff}
+ .hero>img{position:static;height:17rem}
+ .hero-in{max-width:none;padding:2rem 1rem 1.5rem}
+}
+/* shop */
+.wrap{max-width:76rem;margin:0 auto;padding:0 1rem}
+section.sec{padding:4rem 0 0}
+section.band{margin-top:4rem;padding:3.5rem 0;background:var(--mist)}
+h2.h{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:700;margin-bottom:1.5rem}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-bottom:.75rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{min-height:44px;padding:0 1.3rem;border:1px solid var(--line);background:#fff;font-weight:500;border-radius:999px}
+.pill:hover{background:var(--leaf)}
+.pill[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#fff;font-weight:700}
+.sort{margin-left:auto;display:flex;align-items:center;gap:.6rem;font-weight:500}
+select{min-height:44px;padding:0 .8rem;border:1px solid #B9B5AA;border-radius:999px;background:#fff}
+#count{margin:0 0 1.25rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin:0;padding:0;list-style:none}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:.75rem}.sort{margin-left:0}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;gap:.35rem;padding:.75rem;border:1px solid var(--line);border-radius:12px;background:#fff}
+.open{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font-weight:500;font-size:1.05rem}
+.open img,.pd img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--mist);border-radius:12px}
+.open span{display:block;margin-top:.6rem}
+.open:hover span{text-decoration:underline}
+.dim{margin:0;font-size:.9rem;color:var(--muted)}
+.av{margin:0;font-size:.9rem;font-weight:500;color:var(--moss)}
+.av.mto{color:var(--amber)}
+.price{margin:.25rem 0 .5rem;font-size:1.35rem;font-weight:700}
+.card .btn{width:100%;margin-top:auto}
+/* sections */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+@media(max-width:760px){.four{grid-template-columns:repeat(2,1fr);gap:1.25rem}}
+.four h3,.three h3{font-size:1.1rem;font-weight:700;margin-bottom:.35rem}
+.four p,.three p{margin:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.three>div{padding:1.25rem;border:1px solid var(--line);border-radius:12px}
+address{font-style:normal}
+footer{margin-top:4rem;padding:1.75rem 1rem 2rem;background:var(--mist)}
+footer p{max-width:44rem;margin:0 auto;text-align:center;color:var(--muted)}
+/* product dialog */
+dialog{width:calc(100% - 1.5rem);max-width:54rem;max-height:calc(100% - 1.5rem);padding:0;border:0;border-radius:12px;color:var(--ink);background:#fff}
+dialog::backdrop{background:rgba(30,42,37,.55)}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:1.25rem}
+@media(max-width:640px){.pd{grid-template-columns:1fr}}
+.pd h2{font-size:1.6rem;margin-bottom:.5rem}
+.pd p{margin:0 0 .6rem}
+fieldset{border:0;margin:.75rem 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+legend{float:left;width:100%;padding:0;margin-bottom:.35rem;font-weight:500}
+.seg{position:relative;flex:1 1 9rem}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 .6rem;border:1px solid var(--line);border-radius:999px;font-weight:500;text-align:center}
+.seg input:checked+span{background:var(--moss);border-color:var(--moss);color:#fff;font-weight:700}
+.seg input:focus-visible+span{outline:3px solid var(--moss);outline-offset:3px}
+.qty{display:flex;align-items:center;gap:.25rem}
+.qty button{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:1.2rem;font-weight:500}
+.qty button:hover{background:var(--leaf)}
+.qty output{min-width:2.2rem;text-align:center;font-weight:500}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;margin:.75rem 0}
+#pdPrice{font-size:1.6rem;font-weight:700}
+.pd .btn{width:100%}
+.pdx{display:flex;justify-content:flex-end}
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(30,42,37,.55);display:none;z-index:10}
+.scrim.on{display:block}
+#cart{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:28rem;background:#fff;box-shadow:-6px 0 28px rgba(30,42,37,.18);z-index:11;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+#cart.open{transform:none;visibility:visible;transition:transform .25s ease}
+@media(prefers-reduced-motion:reduce){#cart,#cart.open{transition:none}}
+.chead{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem;border-bottom:1px solid var(--line)}
+.chead h2{font-size:1.4rem}
+.cbody{flex:1;overflow-y:auto;padding:1rem}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:.1rem .75rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.line img{grid-row:span 2;width:56px;height:56px;border-radius:8px;background:var(--mist);object-fit:cover}
+.line .nm{font-weight:500}
+.line .fin{display:block;font-size:.9rem;font-weight:400;color:var(--muted)}
+.lp{font-weight:700;text-align:right}
+.ctl{grid-column:2/4;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem}
+.rm{min-height:44px;padding:0 .4rem;border:0;background:none;color:var(--moss);text-decoration:underline}
+progress{display:block;width:100%;height:.75rem;border:1px solid #7C877F;border-radius:999px;background:#fff;overflow:hidden;appearance:none;-webkit-appearance:none}
+progress::-webkit-progress-bar{background:#fff}
+progress::-webkit-progress-value{background:var(--honey)}
+progress::-moz-progress-bar{background:var(--honey)}
+#shipMsg{margin:1rem 0 .4rem;font-weight:500}
+.sum{margin:1rem 0;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem}
+.sum dt,.sum dd{margin:0}
+.sum dd{text-align:right}
+.sum .tot{font-weight:700;font-size:1.25rem}
+.note{margin:.5rem 0 1rem;padding:.75rem 1rem;border-left:4px solid var(--honey);background:var(--mist);border-radius:0 8px 8px 0}
+.cbody .btn{width:100%}
+form#order{margin-top:1.25rem;display:grid;gap:1rem}
+.f label{display:block;font-weight:500;margin-bottom:.25rem}
+.f input[type=text],.f input[type=email],.f input[type=tel]{width:100%;min-height:44px;padding:.5rem .8rem;border:1px solid #B9B5AA;border-radius:8px;background:#fff}
+.f input[aria-invalid=true]{border:2px solid var(--err)}
+.err{margin:.25rem 0 0;font-weight:500;color:var(--err)}
+.err:not(:empty)::before{content:"Error: "}
+.check{display:flex;gap:.75rem;align-items:flex-start;min-height:44px}
+.check input{width:1.4rem;height:1.4rem;margin:.15rem 0 0;accent-color:var(--moss);flex:none}
+.done{padding:1rem;border:2px solid var(--moss);border-radius:12px;font-weight:500}
+</style>
+</head>
+<body>
+<div id="page">
+<header class="top">
+  <a class="brand" href="#">Dubovka</a>
+  <nav aria-label="Main">
+    <a href="#nabytek">Furniture</a><a href="#doprava">Delivery and returns</a><a href="#kontakt">Contact</a>
+  </nav>
+  <div class="hr">
+    <a class="tel" href="tel:123456789">123&nbsp;456&nbsp;789</a>
+    <button class="btn" id="openCart" type="button" aria-haspopup="dialog">Basket (<span id="cnt">0</span>)<span id="hsum"></span></button>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="h1">
+  <img src="../img/jidelna.jpg" width="1536" height="864" alt="Bright dining room with an oak table, sage green chairs and a chest of drawers">
+  <div class="hero-in">
+    <p class="badge">Free delivery from CZK&nbsp;15,000</p>
+    <h1 id="h1">Oak furniture that survives even a house move</h1>
+    <p class="lead">We make it in a small workshop from Czech oak and finish it with oil. Items in stock are dispatched within two working days.</p>
+    <a class="btn" href="#nabytek">Browse the furniture</a>
+  </div>
+</section>
+
+<section class="sec wrap" id="nabytek" aria-labelledby="hn">
+  <h2 class="h" id="hn">Furniture</h2>
+  <div class="bar">
+    <div class="pills" id="pills" role="group" aria-label="Categories"></div>
+    <label class="sort">Sort
+      <select id="sort"><option value="rec">Recommended</option><option value="asc">Cheapest first</option><option value="desc">Most expensive first</option></select>
+    </label>
+  </div>
+  <p id="count" role="status"></p>
+  <ul class="grid" id="grid" aria-label="Furniture"></ul>
+</section>
+
+<section class="band" aria-labelledby="hp">
+  <div class="wrap">
+    <h2 class="h" id="hp">Why choose our oak</h2>
+    <div class="four">
+      <div><h3>Solid wood, not veneer</h3><p>Every piece is made of solid oak, so you can sand it down again years later.</p></div>
+      <div><h3>An oil finish you can renew</h3><p>We finish the surface with oil, and at home you can refresh it with a cloth in a few minutes.</p></div>
+      <div><h3>Made in the Czech Republic</h3><p>The furniture is made in our workshop from Czech oak, not abroad.</p></div>
+      <div><h3>5-year guarantee</h3><p>We give five years on the construction and the joints, and we put any defect right by repairing it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec wrap" id="doprava" aria-labelledby="hd">
+  <h2 class="h" id="hd">Delivery and returns</h2>
+  <div class="three">
+    <div><h3>Delivery CZK&nbsp;490</h3><p>Delivery is free on orders from CZK&nbsp;15,000.</p></div>
+    <div><h3>When it arrives</h3><p>We dispatch items in stock within 2 working days, and made-to-order furniture takes 4 weeks to make.</p></div>
+    <div><h3>Returns within 30 days</h3><p>Furniture that does not suit you can be returned within 30 days.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="kontakt" aria-labelledby="hk">
+  <h2 class="h" id="hk">Contact</h2>
+  <address>
+    <p>Dubovka<br>Vzorová 12, 100&nbsp;00 Praha</p>
+    <p>Phone: <a href="tel:123456789">123&nbsp;456&nbsp;789</a><br>E-mail: <a href="mailto:obchod@dubovka.example">obchod@dubovka.example</a></p>
+  </address>
+  <p>The showroom is open by appointment.</p>
+</section>
+</main>
+<footer>
+  <p>Demo website. The Dubovka shop is fictional, orders are not sent anywhere and nothing is paid. Designed and built by <a href="https://mareksrajer.cz/en/">Marek Šrajer</a>.</p>
+</footer>
+</div>
+
+<dialog id="pd" aria-labelledby="pdName">
+  <div class="pd">
+    <div><img id="pdImg" src="" alt="" width="800" height="800"></div>
+    <div>
+      <div class="pdx"><button class="btn ghost" type="button" id="pdClose">Close</button></div>
+      <h2 id="pdName"></h2>
+      <p id="pdDesc"></p>
+      <p class="dim" id="pdDim"></p>
+      <p class="av" id="pdAv"></p>
+      <fieldset><legend>Finish</legend>
+        <label class="seg"><input type="radio" name="fin" value="olej" checked><span>Natural oil</span></label>
+        <label class="seg"><input type="radio" name="fin" value="bily"><span>White oil (+CZK&nbsp;300)</span></label>
+      </fieldset>
+      <div class="row">
+        <div class="qty"><button type="button" id="pdMinus" aria-label="Remove one item">−</button><output id="pdQ" aria-label="Quantity">1</output><button type="button" id="pdPlus" aria-label="Add one item">+</button></div>
+        <span id="pdPrice" aria-live="polite"></span>
+      </div>
+      <button class="btn" type="button" id="pdAdd">Add to basket</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim"></div>
+<div id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+  <div class="chead">
+    <h2 id="cartTitle">Basket</h2>
+    <button class="btn ghost" type="button" id="closeCart">Close</button>
+  </div>
+  <div class="cbody">
+    <div id="empty"><p>Your basket is empty</p><button class="btn" type="button" id="back">Back to the furniture</button></div>
+    <div id="cartFull" hidden>
+      <div id="lines"></div>
+      <p id="shipMsg"></p>
+      <progress id="prog" max="15000" value="0" aria-labelledby="shipMsg"></progress>
+      <div aria-live="polite">
+        <dl class="sum" id="sum"></dl>
+        <p class="note" id="mto" hidden>Your order includes a made-to-order item, so we will dispatch all of it within 4 weeks.</p>
+      </div>
+      <button class="btn" type="button" id="go">Continue to checkout</button>
+    </div>
+    <form id="order" novalidate hidden aria-label="Order"></form>
+    <p class="done" id="done" role="status" tabindex="-1" hidden></p>
+  </div>
+</div>
+
+<script>
+var NB=' ';
+var FIN={olej:{n:'Natural oil',add:0},bily:{n:'White oil',add:300}};
+var SHIP=490,FREE=15000;
+var P=[
+{id:'stul',n:'Sázava dining table',cat:'Tables',price:18900,dim:'180 × 90 × 75 cm',mto:true,alt:'rectangular oak table for six people',d:'A rectangular dining table in solid oak that comfortably seats six people.'},
+{id:'psaci-stul',n:'Berounka desk',cat:'Tables',price:8700,dim:'120 × 60 × 75 cm',mto:false,alt:'oak desk with two narrow drawers',d:'An oak desk with two narrow drawers under the top.'},
+{id:'konferencni-stolek',n:'Ohře coffee table',cat:'Tables',price:4600,dim:'diameter 80 cm, height 38 cm',mto:false,alt:'round oak table on three legs',d:'A round oak coffee table on three legs.'},
+{id:'zidle',n:'Lužnice chair',cat:'Seating',price:3490,dim:'46 × 50 × 80 cm',mto:false,alt:'oak chair with a sage green upholstered seat',d:'An oak chair with an upholstered seat in sage green.'},
+{id:'lavice',n:'Metuje bench',cat:'Seating',price:5200,dim:'110 × 38 × 45 cm',mto:false,alt:'oak bench with a slatted shoe shelf',d:'An oak hallway bench with a slatted shoe shelf under the seat.'},
+{id:'komoda',n:'Otava chest of drawers',cat:'Storage',price:12400,dim:'100 × 45 × 95 cm',mto:false,alt:'oak chest of drawers with four drawers',d:'A solid oak chest of drawers with four drawers.'},
+{id:'knihovna',n:'Vltava bookcase',cat:'Storage',price:9800,dim:'90 × 32 × 190 cm',mto:true,alt:'tall oak bookcase with five shelves',d:'A tall oak bookcase with five shelves.'},
+{id:'nocni-stolek',n:'Úpa bedside table',cat:'Storage',price:3900,dim:'45 × 38 × 52 cm',mto:false,alt:'oak bedside table with one drawer and an open shelf',d:'An oak bedside table with one drawer and an open shelf.'}
+];
+function find(id){return P.filter(function(p){return p.id===id})[0]}
+function kc(n){return 'CZK'+NB+n.toLocaleString('en-GB')}
+function unit(l){return find(l.id).price+FIN[l.fin].add}
+// cart = [{id, fin:'olej'|'bily', q}]
+function totals(cart){
+  var subtotal=0,madeToOrder=false;
+  cart.forEach(function(l){subtotal+=unit(l)*l.q;if(find(l.id).mto)madeToOrder=true});
+  var shipping=subtotal===0||subtotal>=FREE?0:SHIP;
+  return {subtotal:subtotal,shipping:shipping,total:subtotal+shipping,madeToOrder:madeToOrder};
+}
+// ui
+var $=function(s){return document.querySelector(s)};
+var say=function(t){$('#live').textContent='';setTimeout(function(){$('#live').textContent=t},50)};
+var cats=['All','Tables','Seating','Storage'],cat='All';
+var grid=$('#grid');
+
+$('#pills').innerHTML=cats.map(function(c,i){return '<button type="button" class="pill" aria-pressed="'+(i===0)+'">'+c+'</button>'}).join('');
+function list(){
+  var a=P.filter(function(p){return cat==='All'||p.cat===cat}),s=$('#sort').value;
+  if(s==='asc')a.sort(function(x,y){return x.price-y.price});
+  if(s==='desc')a.sort(function(x,y){return y.price-x.price});
+  grid.innerHTML=a.map(function(p){
+    return '<li class="card"><button type="button" class="open" data-open="'+p.id+'" aria-label="View details: '+p.n+'">'+
+    '<img src="../img/'+p.id+'.jpg" width="800" height="800" loading="lazy" alt="'+p.n+', '+p.alt+'"><span>'+p.n+'</span></button>'+
+    '<p class="dim">'+p.dim.replace(/ /g,NB)+'</p>'+
+    '<p class="av'+(p.mto?' mto':'')+'">'+(p.mto?'Made to order, 4 weeks to make':'In stock, dispatched within 2 days')+'</p>'+
+    '<p class="price">'+kc(p.price)+'</p>'+
+    '<button type="button" class="btn" data-add="'+p.id+'">Add to basket</button></li>';
+  }).join('');
+  var n=a.length;
+  $('#count').textContent='Showing '+n+(n===1?' item':' items');
+}
+$('#pills').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  cat=b.textContent;
+  [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});
+  list();
+});
+$('#sort').addEventListener('change',list);
+grid.addEventListener('click',function(e){
+  var o=e.target.closest('[data-open]');
+  if(o){openP(o.dataset.open,o);return}
+  var b=e.target.closest('[data-add]');if(!b)return;
+  add(b.dataset.add,'olej',1);
+  b.textContent='Added';clearTimeout(b._t);
+  b._t=setTimeout(function(){b.textContent='Add to basket'},1500);
+});
+
+// product dialog
+var dlg=$('#pd'),cur=null,dq=1,opener=null;
+function dfin(){return dlg.querySelector('input[name=fin]:checked').value}
+function pdUpdate(){$('#pdQ').textContent=dq;$('#pdPrice').textContent=kc((cur.price+FIN[dfin()].add)*dq)}
+function openP(id,from){
+  cur=find(id);dq=1;opener=from;
+  dlg.querySelector('input[value=olej]').checked=true;
+  $('#pdImg').src='../img/'+id+'.jpg';$('#pdImg').alt=cur.n+', '+cur.alt;
+  $('#pdName').textContent=cur.n;$('#pdDesc').textContent=cur.d;
+  $('#pdDim').textContent='Dimensions '+(cur.dim.indexOf('diameter')===0?cur.dim:cur.dim+' (w × d × h)').replace(/ /g,NB);
+  var av=$('#pdAv');av.className='av'+(cur.mto?' mto':'');
+  av.textContent=cur.mto?'Made to order, 4 weeks to make':'In stock, dispatched within 2 days';
+  pdUpdate();dlg.showModal();
+}
+dlg.addEventListener('change',pdUpdate);
+$('#pdMinus').addEventListener('click',function(){dq=Math.max(1,dq-1);pdUpdate()});
+$('#pdPlus').addEventListener('click',function(){dq=Math.min(10,dq+1);pdUpdate()});
+$('#pdClose').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',function(){if(opener&&opener.isConnected)opener.focus()});
+$('#pdAdd').addEventListener('click',function(){add(cur.id,dfin(),dq);dlg.close()});
+
+// cart state (memory only)
+var cart=[],done=false;
+function add(id,fin,q){
+  done=false;
+  var l=cart.filter(function(x){return x.id===id&&x.fin===fin})[0];
+  if(l)l.q=Math.min(10,l.q+q);else cart.push({id:id,fin:fin,q:q});
+  render();
+  say('Added to basket: '+find(id).n+', quantity '+q+'.');
+}
+function render(){
+  var t=totals(cart),n=cart.reduce(function(s,l){return s+l.q},0);
+  $('#cnt').textContent=n;$('#hsum').textContent=n?' '+kc(t.subtotal):'';
+  $('#empty').hidden=n>0||done;$('#cartFull').hidden=n===0;$('#done').hidden=!done;
+  if(n===0){$('#order').hidden=true;$('#go').hidden=false}
+  $('#lines').innerHTML=cart.map(function(l){
+    var p=find(l.id),k=l.id+'|'+l.fin;
+    return '<div class="line"><img src="../img/'+p.id+'.jpg" alt="" width="56" height="56">'+
+    '<div class="nm">'+p.n+'<span class="fin">'+FIN[l.fin].n+'</span></div><div class="lp">'+kc(unit(l)*l.q)+'</div>'+
+    '<div class="ctl"><div class="qty"><button type="button" data-k="'+k+'" data-a="-1" aria-label="Remove one item: '+p.n+'">−</button><output aria-label="Quantity: '+p.n+'">'+l.q+'</output><button type="button" data-k="'+k+'" data-a="1" aria-label="Add one item: '+p.n+'">+</button></div>'+
+    '<button type="button" class="rm" data-k="'+k+'" data-a="0" aria-label="Remove from basket: '+p.n+'">Remove</button></div></div>';
+  }).join('');
+  var free=t.subtotal>=FREE;
+  $('#shipMsg').textContent=free?'You get free delivery':'Spend '+kc(FREE-t.subtotal)+' more for free delivery';
+  $('#prog').value=Math.min(t.subtotal,FREE);
+  $('#sum').innerHTML='<dt>Goods</dt><dd>'+kc(t.subtotal)+'</dd><dt>Delivery</dt><dd>'+(t.shipping?kc(t.shipping):'free')+'</dd><dt class="tot">Total</dt><dd class="tot">'+kc(t.total)+'</dd>';
+  $('#mto').hidden=!t.madeToOrder;
+}
+$('#lines').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var k=b.dataset.k,a=+b.dataset.a,i=cart.findIndex(function(l){return l.id+'|'+l.fin===k}),l=cart[i];
+  if(a===0||l.q+a<1)cart.splice(i,1);else l.q=Math.min(10,l.q+a);
+  render();
+  var nb=$('#lines [data-k="'+k+'"][data-a="'+a+'"]')||$('#lines button')||$('#closeCart');
+  nb.focus();
+});
+
+// cart panel
+var cartEl=$('#cart'),scrim=$('#scrim'),cOpener=null;
+function openCart(){
+  cOpener=document.activeElement;
+  scrim.classList.add('on');cartEl.classList.add('open');$('#page').inert=true;
+  $('#closeCart').focus();
+}
+function closeCart(){
+  cartEl.classList.remove('open');scrim.classList.remove('on');$('#page').inert=false;
+  if(cOpener&&cOpener.focus)cOpener.focus();
+}
+$('#openCart').addEventListener('click',openCart);
+$('#closeCart').addEventListener('click',closeCart);
+scrim.addEventListener('click',closeCart);
+$('#back').addEventListener('click',function(){closeCart();location.hash='#nabytek'});
+document.addEventListener('keydown',function(e){
+  if(!cartEl.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();closeCart();return}
+  if(e.key!=='Tab')return;
+  var f=[].filter.call(cartEl.querySelectorAll('button,input,select,a[href]'),function(x){return !x.disabled&&x.offsetParent!==null});
+  if(!f.length)return;
+  var a=f[0],z=f[f.length-1];
+  if(!cartEl.contains(document.activeElement)){e.preventDefault();a.focus()}
+  else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+
+// order form
+var form=$('#order');
+var F=[
+ ['fn','Full name','text','name',function(v){return !/\S+\s+\S+/.test(v.trim())},'Please enter your first name and surname, for example Jana Nováková.'],
+ ['fe','Email','email','email',function(v){return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())},'Please enter an email address in the form name@domain.com.'],
+ ['fp','Phone','tel','tel',function(v){var d=v.replace(/\D/g,'');return !/^[+\d\s]+$/.test(v.trim())||d.length<9||d.length>13},'Please enter a phone number with 9 digits, for example 123 456 789.'],
+ ['fs','Street and house number','text','address-line1',function(v){return v.trim().length<3||!/\d/.test(v)},'Please enter the street and house number, for example Vzorová 12.'],
+ ['fc','Town','text','address-level2',function(v){return v.trim().length<2},'Please enter your town.'],
+ ['fz','Postcode','text','postal-code',function(v){return !/^\d{3} ?\d{2}$/.test(v.trim())},'Please enter a five-digit postcode, for example 100 00.']
+];
+form.innerHTML=F.map(function(f){
+  return '<div class="f"><label for="'+f[0]+'">'+f[1]+'</label><input type="'+f[2]+'" id="'+f[0]+'" autocomplete="'+f[3]+'"'+(f[0]==='fz'?' inputmode="numeric"':'')+' aria-describedby="e'+f[0]+'"><p class="err" id="e'+f[0]+'"></p></div>';
+}).join('')+
+'<div class="f"><label class="check"><input type="checkbox" id="ft" aria-describedby="eft"><span>I have read the terms and conditions</span></label><p class="err" id="eft"></p></div>'+
+'<button class="btn" type="submit">Place order</button>';
+$('#go').addEventListener('click',function(){form.hidden=false;this.hidden=true;$('#fn').focus()});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var first=null;
+  F.forEach(function(f){
+    var el=$('#'+f[0]),bad=f[4](el.value);
+    $('#e'+f[0]).textContent=bad?f[5]:'';el.setAttribute('aria-invalid',bad);
+    if(bad&&!first)first=el;
+  });
+  var ft=$('#ft'),cb=!ft.checked;
+  $('#eft').textContent=cb?'To place your order we need you to agree to the terms and conditions.':'';
+  ft.setAttribute('aria-invalid',cb);
+  if(cb&&!first)first=ft;
+  if(first){first.focus();return}
+  cart=[];done=true;form.reset();render();
+  var d=$('#done');
+  d.textContent='Thank you, your order would be sent now. This is a demo website, so nothing was sent and you pay nothing.';
+  d.focus();
+});
+list();render();
+</script>
+</body>
+</html>
