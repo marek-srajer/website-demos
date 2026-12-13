@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pražírna Zrno, six coffees from a small roastery</title>
+<meta name="description" content="Demo online shop of a small coffee roastery: six coffees, prices for 250 g and 1 kg, delivery in 1–2 working days. We roast on Mondays and Thursdays.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--roast:#2A160D;--bean:#3A2114;--crema:#F0D9B5;--paper:#FBF3E6;--husk:#C9A882;--ember:#E0692B;--deep:#1F0F08;--slab:"Alfa Slab One",Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--roast);color:var(--paper);font:400 1rem/1.55 "Work Sans",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--crema)}
+:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2{font-family:var(--slab);font-weight:400;color:var(--crema)}
+header.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;padding:.35rem 1rem;background:rgba(42,22,13,.92)}
+.brand{font-family:var(--slab);color:var(--crema);font-size:1.15rem;text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;min-height:44px}
+.top nav{display:flex;gap:.25rem}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;font-weight:500;color:var(--paper);text-decoration:none}
+.top nav a:hover{color:var(--crema);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.25rem;border:2px solid var(--ember);background:var(--ember);color:var(--roast);font-weight:700;border-radius:4px;text-decoration:none}
+.btn.ghost{background:transparent;border-color:var(--crema);color:var(--crema)}
+.hero{position:relative;display:flex;align-items:center;justify-content:center;min-height:max(78vh,28rem);padding:3rem 1rem;text-align:center;background:var(--roast)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;background:rgba(42,22,13,.45);z-index:1}
+.hero-in{position:relative;z-index:2;max-width:46rem}
+.hero .name{margin:0 0 .75rem;font-family:var(--slab);color:var(--crema);font-size:1.15rem}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.08;margin:0 0 1rem}
+.hero p.lead{margin:0 auto 1.75rem;max-width:34rem;font-size:1.15rem;color:var(--paper)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
+h2.sec,section.txt h2{position:relative;margin:0 0 2rem;padding-bottom:1rem;text-align:center;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15}
+h2.sec::after,section.txt h2::after{content:"";position:absolute;left:50%;bottom:0;width:4rem;height:3px;margin-left:-2rem;background:var(--ember)}
+.products{max-width:72rem;margin:0 auto;padding:4rem 1rem 0}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:0 0 2rem}
+.filters button{min-height:44px;padding:0 1.1rem;border:2px solid var(--husk);background:transparent;color:var(--paper);font-weight:500;border-radius:4px}
+.filters button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:var(--roast);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin:0;padding:0;list-style:none}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:1.75rem 1.25rem 1.25rem;background:var(--bean);border-radius:6px;text-align:center}
+.tile[hidden]{display:none}
+.lab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;width:9rem;height:9rem;padding:.5rem;border-radius:4px;transform:rotate(-2deg);color:var(--roast);margin-bottom:.5rem}
+@media(max-width:400px){.lab{width:7.5rem;height:7.5rem}}
+.lab b{font-family:var(--slab);font-weight:400;font-size:1.4rem;line-height:1.05;overflow-wrap:anywhere}
+.lab span{font-size:.85rem;font-weight:700}
+.mango{background:#FFB000}.coral{background:#FF7A66}.mint{background:#5FD3A6}.sky{background:#7CC4F2}.lilac{background:#C9A7F5}.sand{background:#E6D3B3}
+.tile h2{margin:0;font-size:1.6rem;line-height:1.1;overflow-wrap:anywhere}
+.facts{display:grid;grid-template-columns:auto auto;justify-content:center;gap:.1rem .9rem;margin:0;font-size:.9rem;color:var(--husk)}
+.facts dt{text-align:right}.facts dd{margin:0;text-align:left;color:var(--paper)}
+.notes{margin:0;padding:0;list-style:none;font-size:.9rem;color:var(--paper)}
+.roast{margin:0;font-size:.9rem;color:var(--husk)}
+.buy{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:.75rem}
+.price{font-family:var(--slab);font-size:2rem;line-height:1;color:var(--crema)}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+legend,.lbl{font-size:.9rem;font-weight:500;color:var(--husk);padding:0;margin-bottom:.25rem}
+legend{float:left;width:100%;flex:0 0 100%}
+.seg{position:relative;flex:1}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--husk);border-radius:4px;font-weight:500}
+.seg input:checked+span{background:var(--ember);border-color:var(--ember);color:var(--roast);font-weight:700}
+.seg input:focus-visible+span{outline:3px solid var(--crema);outline-offset:3px}
+select{width:100%;min-height:44px;padding:0 .6rem;border:2px solid var(--husk);background:var(--roast);color:var(--paper);border-radius:4px}
+.tile .btn{width:100%}
+section.txt{max-width:44rem;margin:0 auto;padding:4rem 1rem 0}
+section.txt p,section.txt li{text-align:left}
+section.txt ul{padding-left:1.2rem}
+section.txt li{margin-bottom:.5rem}
+#nextRoast{padding:1rem 1.25rem;background:var(--bean);border-left:4px solid var(--ember);border-radius:0 6px 6px 0;font-weight:500}
+address{font-style:normal}
+.band{margin-top:4rem;background:var(--deep);color:var(--husk);padding-bottom:1rem}
+.band a{color:var(--crema)}
+.band section.txt{padding-top:3rem}
+.band section.txt h2{color:var(--crema)}
+footer{background:var(--deep);color:var(--husk);padding:1.5rem 1rem 2rem;text-align:center}
+footer p{max-width:44rem;margin:0 auto;padding-top:1.5rem;border-top:1px solid var(--bean)}
+footer a{color:var(--crema)}
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(42,22,13,.6);display:none;z-index:10}
+.scrim.on{display:block}
+#cart{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:26rem;background:var(--bean);color:var(--paper);border-left:1px solid var(--husk);z-index:11;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+#cart.open{transform:none;visibility:visible;transition:transform .25s ease}
+@media(max-width:640px){#cart{max-width:none;border-left:0}}
+@media(prefers-reduced-motion:reduce){#cart,#cart.open{transition:none}}
+.chead{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem;border-bottom:1px solid var(--husk)}
+.chead h2{margin:0;font-size:1.5rem}
+.cbody{flex:1;overflow-y:auto;padding:1rem}
+.line{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:.75rem 0;border-bottom:1px solid var(--husk)}
+.line .nm{font-weight:500}
+.qty{display:flex;align-items:center;gap:.25rem}
+.qty button{width:44px;height:44px;border:2px solid var(--husk);background:transparent;color:var(--paper);font-weight:500;font-size:1.2rem;border-radius:4px}
+.qty output{min-width:2rem;text-align:center;font-weight:500}
+.lp{font-weight:700;align-self:center;text-align:right}
+.check{display:flex;gap:.75rem;align-items:flex-start;margin:1rem 0;min-height:44px}
+.check input{width:1.4rem;height:1.4rem;margin:.1rem 0 0;accent-color:var(--ember);flex:none}
+.sum{margin:1rem 0;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem}
+.sum dd{margin:0;text-align:right}
+.sum .tot{font-weight:700;font-size:1.25rem;color:var(--crema)}
+.ship{margin:.5rem 0;color:var(--husk)}
+.cbody .btn{width:100%}
+form#order{margin-top:1rem;display:grid;gap:1rem}
+form#order[hidden],#empty[hidden],#cartFull[hidden]{display:none}
+.f label{display:block;font-weight:500;margin-bottom:.25rem}
+.f input[type=text],.f input[type=email],.f textarea{width:100%;min-height:44px;padding:.5rem .6rem;border:2px solid var(--husk);border-radius:4px;background:var(--roast);color:var(--paper)}
+.err{margin:.25rem 0 0;font-weight:500;min-height:0;color:#FF9B8A}
+.err:not(:empty)::before{content:"Error: "}
+.done{padding:1rem;border:2px solid var(--ember);border-radius:6px;font-weight:500}
+</style>
+</head>
+<body>
+<div id="page">
+<header class="top">
+  <a class="brand" href="#">Pražírna Zrno</a>
+  <nav aria-label="Main">
+    <a href="#vyber">Coffees</a><a href="#doprava">Delivery</a><a href="#kontakt">Contact</a>
+  </nav>
+  <button class="btn" id="openCart" type="button" aria-haspopup="dialog">Basket (<span id="cnt" aria-live="polite">0</span>)</button>
+</header>
+<main>
+<section class="hero">
+  <img src="../img/prazirna.jpg" width="1536" height="864" alt="Brick roastery in the evening, sacks of coffee on a shelf and a black roasting machine with a bowl of beans" loading="eager">
+  <div class="hero-in">
+    <p class="name">Pražírna Zrno</p>
+    <h1>Six coffees, roasted twice a week</h1>
+    <p class="lead">A small roastery: two people and one roasting machine. We roast on Mondays and Thursdays and send the coffee out fresh.</p>
+    <div class="hero-btns"><a class="btn" href="#vyber">Choose a coffee</a><a class="btn ghost" href="#doprava">When it arrives</a></div>
+  </div>
+</section>
+<section class="products" id="vyber">
+<h2 class="sec">Our coffees</h2>
+<div class="filters" id="filters" role="group" aria-label="Coffee filter">
+  <button type="button" data-f="all" aria-pressed="true">All</button>
+  <button type="button" data-f="filtr" aria-pressed="false">For filter</button>
+  <button type="button" data-f="espresso" aria-pressed="false">For espresso</button>
+  <button type="button" data-f="decaf" aria-pressed="false">Decaf</button>
+</div>
+<ul class="grid" id="kavy" aria-label="Coffees"></ul>
+</section>
+
+<section class="txt" id="doprava">
+  <h2>When we roast and when it arrives</h2>
+  <p>We roast on Mondays and Thursdays. Orders placed by midnight on Sunday are sent after the Monday roast, and orders placed by midnight on Wednesday after the Thursday roast. Delivery takes 1–2 working days.</p>
+  <p id="nextRoast"></p>
+  <p>Delivery costs CZK 89, and is free when you spend CZK 800 or more on coffee.</p>
+</section>
+<section class="txt" id="jak">
+  <h2>How to choose</h2>
+  <ul>
+    <li>Coffee for filter is lighter roasted and tastes fruity. Espresso suits a darker roast, which tastes of chocolate and nuts.</li>
+    <li>Whole beans stay fresh longer than ground coffee. If you do not have a grinder at home, we will grind the coffee for the way you brew it.</li>
+    <li>Not sure? Take the Meadow. It tastes good as filter and as espresso.</li>
+  </ul>
+</section>
+<div class="band">
+<section class="txt" id="kontakt">
+  <h2>Contact</h2>
+  <address>
+    <p>Pražírna Zrno<br>Vzorová 9, 100 00 Praha</p>
+    <p>Phone: <a href="tel:123456789">123 456 789</a><br>Email: <a href="mailto:kava@prazirnazrno.example">kava@prazirnazrno.example</a></p>
+  </address>
+  <p>Collection in person is possible by arrangement.</p>
+</section>
+</div>
+</main>
+<footer>
+  <p>Demo website. The roastery is fictional, orders are not sent anywhere and nothing is paid. Designed and built by <a href="https://mareksrajer.cz/en/">Marek Šrajer</a>.</p>
+</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" tabindex="-1">
+  <div class="chead">
+    <h2 id="cartTitle">Basket</h2>
+    <button class="btn ghost" type="button" id="closeCart">Close</button>
+  </div>
+  <div class="cbody">
+    <p id="empty">Your basket is empty. Choose a coffee.</p>
+    <div id="cartFull" hidden>
+      <div id="lines"></div>
+      <label class="check"><input type="checkbox" id="sub"><span>Send every month (10% discount)</span></label>
+      <dl class="sum" id="sum"></dl>
+      <p class="ship" id="shipMsg"></p>
+      <button class="btn" type="button" id="go">Continue to order</button>
+    </div>
+    <form id="order" novalidate hidden>
+      <div class="f"><label for="fn">Name</label><input type="text" id="fn" autocomplete="name" aria-describedby="en"><p class="err" id="en"></p></div>
+      <div class="f"><label for="fe">Email</label><input type="email" id="fe" autocomplete="email" aria-describedby="ee"><p class="err" id="ee"></p></div>
+      <div class="f"><label for="fa">Delivery address</label><textarea id="fa" rows="3" autocomplete="street-address" aria-describedby="ea"></textarea><p class="err" id="ea"></p></div>
+      <div class="f"><label class="check"><input type="checkbox" id="fc" aria-describedby="ec"><span>I agree to my personal data being processed to handle the order</span></label><p class="err" id="ec"></p></div>
+      <button class="btn" type="submit">Send order</button>
+    </form>
+    <p class="done" id="done" role="status" tabindex="-1" hidden></p>
+  </div>
+</div>
+
+<script>
+(function(){
+var NB='\u00a0';
+var P=[
+{id:'jitro',n:'Morning',c:'Ethiopia',a:'1,900–2,100'+NB+'m',p:'washed',notes:['jasmine','lemon','peach'],r:'light roast for filter',price:289,col:'mango',t:['filtr']},
+{id:'viscen',n:'Cherry',c:'Kenya',a:'1,700'+NB+'m',p:'washed',notes:['blackcurrant','cherry','grapefruit'],r:'light roast for filter',price:319,col:'coral',t:['filtr']},
+{id:'louka',n:'Meadow',c:'Colombia',a:'1,650'+NB+'m',p:'washed',notes:['apple','caramel','almond'],r:'medium roast, for filter and espresso',price:259,col:'mint',t:['filtr','espresso']},
+{id:'poledne',n:'Noon',c:'Brazil',a:'1,100'+NB+'m',p:'natural',notes:['milk chocolate','hazelnut'],r:'medium roast for espresso',price:229,col:'sky',t:['espresso']},
+{id:'soumrak',n:'Dusk',c:'Guatemala',a:'1,500'+NB+'m',p:'honey',notes:['plum','cocoa','cane sugar'],r:'darker roast for espresso',price:249,col:'lilac',t:['espresso']},
+{id:'decaf',n:'Decaf',c:'Colombia',a:'1,600'+NB+'m',p:'sugarcane decaffeination',notes:['biscuit','cocoa','orange'],r:'medium roast',price:269,col:'sand',t:['decaf']}
+];
+var GR=['Whole beans','Ground for espresso','Ground for filter','Ground for French press'];
+var $=function(s){return document.querySelector(s)};
+function kc(n){return 'CZK'+NB+n.toLocaleString('en-GB')}
+function cost(p,w){return w==='1 kg'?Math.round(p.price*3.6):p.price}
+function plural(n){return n===1?'bag':'bags'}
+
+// grid
+var grid=$('#kavy');
+P.forEach(function(p){
+  var li=document.createElement('li');
+  li.className='tile';li.dataset.tags=p.t.join(' ');li.dataset.id=p.id;
+  li.innerHTML=
+  '<div class="lab '+p.col+'" aria-hidden="true"><b>'+p.n+'</b><span>'+p.c+'</span></div>'+
+  '<h2>'+p.n+'</h2>'+
+  '<dl class="facts"><dt>Country</dt><dd>'+p.c+'</dd><dt>Altitude</dt><dd>'+p.a+'</dd><dt>Process</dt><dd>'+p.p+'</dd></dl>'+
+  '<ul class="notes" aria-label="Tasting notes">'+p.notes.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'+
+  '<p class="roast">'+p.r+'</p>'+
+  '<div class="buy">'+
+   '<div class="price" data-price aria-live="polite">'+kc(p.price)+'</div>'+
+   '<fieldset><legend>Pack size</legend>'+
+    ['250 g','1 kg'].map(function(w,i){return '<label class="seg"><input type="radio" name="w-'+p.id+'" value="'+w+'"'+(i?'':' checked')+'><span>'+w.replace(' ',NB)+'</span></label>'}).join('')+
+   '</fieldset>'+
+   '<div><label class="lbl" for="g-'+p.id+'">Grind</label><select id="g-'+p.id+'">'+GR.map(function(g){return '<option>'+g+'</option>'}).join('')+'</select></div>'+
+   '<button type="button" class="btn" data-add>Add to basket</button>'+
+  '</div>';
+  grid.appendChild(li);
+});
+grid.addEventListener('change',function(e){
+  var t=e.target.closest('.tile');if(!t||e.target.type!=='radio')return;
+  var p=P.filter(function(x){return x.id===t.dataset.id})[0];
+  t.querySelector('[data-price]').textContent=kc(cost(p,e.target.value));
+});
+grid.addEventListener('click',function(e){
+  var b=e.target.closest('[data-add]');if(!b)return;
+  var t=b.closest('.tile');
+  add(t.dataset.id,t.querySelector('input:checked').value,t.querySelector('select').value);
+  b.textContent='Added';clearTimeout(b._t);
+  b._t=setTimeout(function(){b.textContent='Add to basket'},1500);
+});
+
+// filters
+$('#filters').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(this.children,function(x){x.setAttribute('aria-pressed',x===b)});
+  var f=b.dataset.f;
+  [].forEach.call(grid.children,function(t){t.hidden=!(f==='all'||t.dataset.tags.split(' ').indexOf(f)>-1)});
+});
+
+// cart state (memory only)
+var cart=[];var sub=false;
+function add(id,w,g){
+  var k=id+'|'+w+'|'+g;
+  var l=cart.filter(function(x){return x.k===k})[0];
+  if(l)l.q++;else cart.push({k:k,id:id,w:w,g:g,q:1});
+  render();
+}
+function totals(){
+  var goods=0,n=0;
+  cart.forEach(function(l){var p=P.filter(function(x){return x.id===l.id})[0];goods+=cost(p,l.w)*l.q;n+=l.q});
+  var after=sub?Math.round(goods*0.9):goods;
+  var ship=n===0?0:(after>=800?0:89);
+  return {goods:goods,n:n,after:after,ship:ship};
+}
+function render(){
+  var t=totals();
+  $('#cnt').textContent=t.n;
+  $('#empty').hidden=t.n>0;$('#cartFull').hidden=t.n===0;
+  if(t.n===0){$('#order').hidden=true}
+  $('#lines').innerHTML=cart.map(function(l,i){
+    var p=P.filter(function(x){return x.id===l.id})[0];
+    var nm=p.n+', '+l.w+', '+l.g.charAt(0).toLowerCase()+l.g.slice(1);
+    return '<div class="line"><div class="nm">'+nm.replace(/ g/,NB+'g').replace(/ kg/,NB+'kg')+'</div><div class="lp">'+kc(cost(p,l.w)*l.q)+'</div>'+
+    '<div class="qty"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Remove one bag: '+nm+'">−</button><output aria-label="Quantity">'+l.q+'</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Add one bag: '+nm+'">+</button></div></div>';
+  }).join('');
+  var rows='<dt>Goods ('+t.n+NB+plural(t.n)+')</dt><dd>'+kc(t.goods)+'</dd>';
+  if(sub)rows+='<dt>10% discount</dt><dd>−'+kc(t.goods-t.after)+'</dd>';
+  rows+='<dt>Delivery</dt><dd>'+(t.ship?kc(t.ship):'free')+'</dd><dt class="tot">Total</dt><dd class="tot">'+kc(t.after+t.ship)+'</dd>';
+  $('#sum').innerHTML=rows;
+  $('#shipMsg').textContent=t.n===0?'':(t.after>=800?'Delivery is free.':'You are '+kc(800-t.after)+' short of free delivery.');
+}
+$('#lines').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var i=+b.dataset.i;cart[i].q+=+b.dataset.d;
+  if(cart[i].q<1)cart.splice(i,1);
+  render();
+  if(cart.length&&b.isConnected===false){var nb=$('#lines [data-i="'+Math.min(i,cart.length-1)+'"][data-d="'+b.dataset.d+'"]');if(nb)nb.focus()}
+  else if(!cart.length)$('#closeCart').focus();
+});
+$('#sub').addEventListener('change',function(){sub=this.checked;render()});
+
+// dialog
+var cartEl=$('#cart'),scrim=$('#scrim'),opener=null;
+function setInert(v){['#page'].forEach(function(s){$(s).inert=v})}
+function open(){
+  opener=document.activeElement;
+  scrim.classList.add('on');cartEl.classList.add('open');setInert(true);
+  $('#closeCart').focus();
+}
+function close(){
+  cartEl.classList.remove('open');scrim.classList.remove('on');setInert(false);
+  if(opener&&opener.focus)opener.focus();
+}
+$('#openCart').addEventListener('click',open);
+$('#closeCart').addEventListener('click',close);
+scrim.addEventListener('click',close);
+document.addEventListener('keydown',function(e){
+  if(!cartEl.classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();close();return}
+  if(e.key!=='Tab')return;
+  var f=[].filter.call(cartEl.querySelectorAll('button,input,select,textarea,a[href]'),function(x){return !x.disabled&&x.offsetParent!==null});
+  if(!f.length)return;
+  var a=f[0],z=f[f.length-1];
+  if(!cartEl.contains(document.activeElement)){e.preventDefault();a.focus()}
+  else if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+  else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+
+// order form
+$('#go').addEventListener('click',function(){
+  $('#order').hidden=false;this.hidden=true;$('#fn').focus();
+});
+var form=$('#order');
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var chk=[
+    ['fn','en',function(v){return v.trim()===''},'Please enter your name.'],
+    ['fe','ee',function(v){return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())},'Please enter an email address in the form name@domain.com.'],
+    ['fa','ea',function(v){return v.trim().length<5},'Please enter your delivery address: street, number, town and postcode.']
+  ],first=null;
+  chk.forEach(function(c){
+    var el=$('#'+c[0]),bad=c[2](el.value);
+    $('#'+c[1]).textContent=bad?c[3]:'';el.setAttribute('aria-invalid',bad);
+    if(bad&&!first)first=el;
+  });
+  var fc=$('#fc'),cb=!fc.checked;
+  $('#ec').textContent=cb?'To send the order we need your consent to the processing of your personal data.':'';
+  fc.setAttribute('aria-invalid',cb);
+  if(cb&&!first)first=fc;
+  if(first){first.focus();return}
+  form.hidden=true;$('#cartFull').hidden=true;
+  var d=$('#done');d.hidden=false;
+  d.textContent='Thank you, your order would be sent now. This is a demo website, so nothing was sent and you are not paying anything.';
+  d.focus();
+});
+
+// next roast
+(function(){
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var d=new Date(),wd=d.getDay(); // 0 Sun .. 6 Sat
+  var add=wd>=1&&wd<=3?4-wd:(wd===0?1:8-wd);
+  var r=new Date(d.getFullYear(),d.getMonth(),d.getDate()+add);
+  var mon=r.getDay()===1;
+  $('#nextRoast').textContent='An order placed now will be roasted on '+(mon?'Monday':'Thursday')+' '+r.getDate()+NB+MONTHS[r.getMonth()]+NB+r.getFullYear()+'.';
+})();
+render();
+})();
+</script>
+</body>
+</html>
