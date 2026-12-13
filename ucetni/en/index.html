@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Má dáti – accounting office for sole traders and small businesses</title>
+<meta name="description" content="Accounting for sole traders and small limited companies (s.r.o.) at a price you can work out in advance. I keep track of deadlines and deal with the tax office for you. Demo website.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&subset=latin-ext&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBFCF8;--green:#0E5A43;--rule:#D5E4D8;--ink:#16201C;--red:#C2362B;--hl:#F4E04D}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 "Familjen Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1,h2,h3{color:var(--green);margin:0;font-weight:700}
+h1{font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:1.5rem}
+p{margin:0 0 1rem;max-width:42rem}
+section{padding:4.5rem 0;border-top:1px solid var(--rule)}
+header{padding:1rem 0}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem}
+.logo{font-weight:700;font-size:1.4rem;color:var(--green);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+nav a,.tel{color:var(--ink);text-decoration:none;padding:.4rem 0}
+nav a:hover,.tel:hover{text-decoration:underline}
+.tel{font-weight:500}
+.hero{border-top:1px solid var(--rule);padding:3rem 0 4.5rem}
+.hero .wrap{display:grid;gap:2.5rem}
+@media(min-width:60rem){.hero .wrap{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
+.hero p{font-size:1.15rem}
+.phone-big{font-size:1.5rem;font-weight:700;color:var(--green);text-decoration:none}
+.phone-big:hover{text-decoration:underline}
+/* ledger */
+.ledger{border-top:2px solid var(--green)}
+.ledger h2{font-size:1.5rem;margin:1rem 0 .75rem}
+fieldset{border:0;border-bottom:1px solid var(--rule);margin:0;padding:.75rem 0 1rem;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:.4rem}
+.opt{display:flex;gap:.6rem;align-items:center;min-height:2.4rem}
+.opt input{width:1.15rem;height:1.15rem;accent-color:var(--green);margin:0;flex:none}
+.opt label{flex:1}
+.row{border-bottom:1px solid var(--rule);padding:.75rem 0}
+.row>label{font-weight:700;display:block}
+.docs-val{font-weight:500}
+input[type=range]{width:100%;accent-color:var(--green);margin:.4rem 0 0}
+.hint{font-size:.9rem;margin:.25rem 0 0}
+.stepper{display:flex;gap:.4rem;align-items:center}
+.stepper input,.field input,.field textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #8aa596;border-radius:4px;padding:.5rem .7rem}
+.stepper input{width:4rem;text-align:center}
+.btn{font:inherit;font-weight:500;border-radius:4px;border:1px solid var(--green);background:var(--green);color:#fff;padding:.65rem 1.1rem;cursor:pointer;min-height:2.75rem}
+.btn:hover{background:#0a4733}
+.btn.sq{background:var(--paper);color:var(--green);min-width:2.75rem;padding:.4rem}
+.btn.sq:hover{background:var(--rule)}
+.out{margin-top:.5rem}
+.line{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--rule);padding:.45rem 0}
+.line span:last-child{text-align:right;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;border-bottom:2px solid var(--green);padding:.9rem 0;font-weight:700;font-size:1.15rem}
+.hl{position:relative;isolation:isolate;white-space:nowrap;padding:0 .3em;font-weight:700;color:var(--ink)}
+.hl::before{content:"";position:absolute;inset:.1em 0 0;background:var(--hl);z-index:-1;clip-path:polygon(0 18%,100% 0,98% 88%,1% 100%)}
+.total .hl{font-size:1.6rem}
+.once{margin:.75rem 0 1rem}
+/* table */
+table{border-collapse:collapse;width:100%;max-width:56rem}
+caption{text-align:left;font-weight:700;padding-bottom:.6rem}
+th,td{text-align:left;vertical-align:top;padding:.75rem .5rem .75rem 0;border-bottom:1px solid var(--rule)}
+thead th{border-bottom:2px solid var(--green)}
+tbody th{font-weight:500}
+td:last-child,thead th:last-child{text-align:right;padding-right:0;width:44%}
+@media(max-width:32rem){td:last-child,thead th:last-child{width:40%}}
+/* deadlines */
+.next{font-size:1.2rem;margin-bottom:1.5rem}
+.dates{margin:0;max-width:56rem}
+.dates div{display:grid;gap:.1rem 2rem;padding:.9rem 0;border-bottom:1px solid var(--rule)}
+@media(min-width:48rem){.dates div{grid-template-columns:20rem 1fr}}
+.dates dt{font-weight:700}
+.dates dd{margin:0}
+.when{color:var(--red);font-weight:500}
+.note{font-size:.95rem;margin-top:1rem}
+/* steps */
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;max-width:48rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.5rem 1fr;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font-weight:700;font-size:1.6rem;color:var(--green);line-height:1.2}
+.steps strong{display:block}
+/* contact */
+.contact{display:grid;gap:3rem}
+@media(min-width:60rem){.contact{grid-template-columns:1fr 1fr;gap:4rem}}
+address{font-style:normal}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-weight:700;margin-bottom:.3rem}
+.field input,.field textarea{width:100%}
+.field textarea{min-height:9rem;resize:vertical}
+.field [aria-invalid=true]{border-color:var(--red);border-width:2px}
+.err{color:var(--red);font-weight:500;margin:.3rem 0 0;font-size:.95rem}
+.consent{display:flex;gap:.6rem;align-items:flex-start}
+.consent input{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--green);flex:none}
+.done{border-top:2px solid var(--green);padding-top:1rem;font-size:1.15rem}
+footer{border-top:1px solid var(--rule);padding:2rem 0 3rem;font-size:.95rem}
+footer p{max-width:none;margin:0}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<a class="logo" href="#top">Má dáti</a>
+<nav aria-label="Main navigation">
+<a href="#ceny">Prices</a><a href="#terminy">Deadlines</a><a href="#start">How we start</a><a href="#kontakt">Contact</a>
+</nav>
+<a class="tel" href="tel:+420123456789">123&nbsp;456&nbsp;789</a>
+</div>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<div>
+<h1>Accounting where you know the price before you call</h1>
+<p style="margin-top:1.5rem">I keep the books for sole traders and small businesses, keep track of deadlines for you and deal with the tax office. Work out your price right alongside, without waiting for a quote.</p>
+<p><a class="phone-big" href="tel:+420123456789">123&nbsp;456&nbsp;789</a></p>
+</div>
+<div>
+<form class="ledger" id="calc" aria-labelledby="calc-h" onsubmit="return false">
+<h2 id="calc-h">What it will cost</h2>
+<fieldset>
+<legend>How you do business</legend>
+<div class="opt"><input type="radio" name="typ" id="t1" value="evid" checked><label for="t1">Sole trader – tax records</label></div>
+<div class="opt"><input type="radio" name="typ" id="t2" value="pausal"><label for="t2">Sole trader – flat-rate expenses</label></div>
+<div class="opt"><input type="radio" name="typ" id="t3" value="sro"><label for="t3">s.r.o. (limited company) – double-entry accounting</label></div>
+</fieldset>
+<div class="row">
+<label for="docs">Documents per month: <span class="docs-val" id="docs-val">20</span></label>
+<input type="range" id="docs" min="0" max="200" step="10" value="20" aria-describedby="docs-hint">
+<p class="hint" id="docs-hint">The first 20 documents are included; every further 10 cost CZK&nbsp;250.</p>
+</div>
+<div class="row"><div class="opt"><input type="checkbox" id="dph"><label for="dph"><strong>I am VAT-registered</strong> (+&nbsp;CZK&nbsp;800)</label></div></div>
+<div class="row">
+<label for="zam">Employees (payroll, CZK&nbsp;350 per person)</label>
+<div class="stepper" style="margin-top:.4rem">
+<button type="button" class="btn sq" id="zam-" aria-label="Remove an employee">−</button>
+<input type="number" id="zam" min="0" max="20" step="1" value="0" inputmode="numeric">
+<button type="button" class="btn sq" id="zam+" aria-label="Add an employee">+</button>
+</div>
+</div>
+<div class="out" aria-live="polite" id="out"></div>
+<p><button type="button" class="btn" id="send">Send this calculation as an enquiry</button></p>
+</form>
+</div>
+</div>
+</div>
+
+<section id="ceny"><div class="wrap">
+<h2>Prices and what is in them</h2>
+<table>
+<caption>Price list</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
+<tbody>
+<tr><th scope="row">Keeping tax records</th><td>from CZK&nbsp;900 a month</td></tr>
+<tr><th scope="row">Double-entry accounting</th><td>from CZK&nbsp;2,500 a month</td></tr>
+<tr><th scope="row">Payroll</th><td>CZK&nbsp;350 per employee a month</td></tr>
+<tr><th scope="row">VAT return and control statement</th><td>CZK&nbsp;800 a month</td></tr>
+<tr><th scope="row">Sole trader tax return including insurance summaries</th><td>CZK&nbsp;2,500</td></tr>
+<tr><th scope="row">Financial statements and tax return for an s.r.o.</th><td>from CZK&nbsp;6,000</td></tr>
+<tr><th scope="row">Representation during a tax office inspection</th><td>CZK&nbsp;700 per hour</td></tr>
+</tbody>
+</table>
+<p class="note" style="margin-top:1rem">Prices are final. I add nothing on top, because I am not VAT-registered.</p>
+</div></section>
+
+<section id="terminy"><div class="wrap">
+<h2>Deadlines I keep track of for you</h2>
+<p class="next" id="next" aria-live="polite"></p>
+<dl class="dates">
+<div><dt>VAT and control statement</dt><dd><span class="when">by the 25th of the following month</span>. I file them electronically for you and send you the amount to pay beforehand.</dd></div>
+<div><dt>Sole trader insurance advances</dt><dd><span class="when">social insurance by the end of the month, health insurance by the 8th of the following month</span>. I work out the amounts and tell you when they change.</dd></div>
+<div><dt>Income tax</dt><dd><span class="when">1 April on paper, 2 May electronically, 1 July with a tax adviser</span>. Depending on how you file.</dd></div>
+<div><dt>Road tax</dt><dd><span class="when">by 31 January</span>. Applies to vehicles used for business.</dd></div>
+<div><dt>Sole trader insurance summaries</dt><dd><span class="when">within a month of filing the return</span>. For the social and health insurers, included in the price of the return.</dd></div>
+</dl>
+<p class="note">If a deadline falls on a weekend or public holiday, it moves to the next working day.</p>
+</div></section>
+
+<section id="start"><div class="wrap">
+<h2>How we start</h2>
+<ol class="steps">
+<li><div><strong>We talk by phone or you write to me</strong>20 minutes, no obligation.</div></li>
+<li><div><strong>You hand over your documents</strong>In person, by post or photographed and sent by e-mail.</div></li>
+<li><div><strong>Every month you get a summary</strong>How much you earned, how much you will pay the state and by when.</div></li>
+</ol>
+</div></section>
+
+<section id="kontakt"><div class="wrap contact">
+<div>
+<h2>Contact</h2>
+<address>
+<p><strong>Ing. Jana Vzorová</strong></p>
+<p>Phone: <a href="tel:+420123456789">123&nbsp;456&nbsp;789</a><br>
+Email: <a href="mailto:info@madati.example">info@madati.example</a></p>
+<p>Vzorová&nbsp;12, 100&nbsp;00&nbsp;Praha</p>
+<p>Mon–Thu 8:00–16:00, Fri 8:00–12:00</p>
+</address>
+</div>
+<div id="form-box">
+<form id="cf" novalidate>
+<div class="field"><label for="jmeno">Name</label><input id="jmeno" name="jmeno" autocomplete="name"><p class="err" id="e-jmeno" hidden></p></div>
+<div class="field"><label for="kontakt-in">Email or phone</label><input id="kontakt-in" name="kontakt" autocomplete="email"><p class="err" id="e-kontakt" hidden></p></div>
+<div class="field"><label for="zprava">Message</label><textarea id="zprava" name="zprava"></textarea><p class="err" id="e-zprava" hidden></p></div>
+<div class="field"><div class="consent"><input type="checkbox" id="souhlas"><label for="souhlas" style="font-weight:400;margin:0">I agree to my personal data being processed to handle my enquiry</label></div><p class="err" id="e-souhlas" hidden></p></div>
+<button class="btn" type="submit">Send enquiry</button>
+</form>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><p>Demo website. The company is fictional and the form sends nothing. Designed and built by <a href="https://mareksrajer.cz/en/">Marek Šrajer</a>.</p></div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NB=" ";
+function kc(n){return "CZK"+NB+Number(n).toLocaleString("en-GB")}
+var BASE={evid:["Tax records",900],pausal:["Flat-rate expenses",600],sro:["Double-entry accounting",2500]};
+
+function calc(){
+  var typ=document.querySelector('input[name=typ]:checked').value;
+  var docs=+$("docs").value;
+  var z=Math.max(0,Math.min(20,Math.floor(+$("zam").value)||0));
+  var extra=Math.max(0,docs-20)/10*250;
+  var rows=[[BASE[typ][0],BASE[typ][1]]];
+  if(extra)rows.push(["Documents over 20 ("+(docs-20)+")",extra]);
+  if($("dph").checked)rows.push(["VAT and control statement",800]);
+  if(z)rows.push(["Payroll ("+z+(z===1?" employee":" employees")+")",z*350]);
+  var sum=rows.reduce(function(a,r){return a+r[1]},0);
+  var h=rows.map(function(r){return '<div class="line"><span>'+r[0]+'</span><span>'+kc(r[1])+'</span></div>'}).join("");
+  h+='<div class="total"><span>Approximately per month</span><span class="hl">'+kc(sum)+'</span></div>';
+  h+='<p class="once">Annual tax return: '+kc(typ==="sro"?6000:2500)+' (one-off)</p>';
+  $("out").innerHTML=h;
+  $("docs-val").textContent=docs;
+  return {typ:typ,docs:docs,z:z,rows:rows,sum:sum};
+}
+["t1","t2","t3","docs","dph","zam"].forEach(function(i){$(i).addEventListener("input",calc)});
+$("zam-").onclick=function(){$("zam").value=Math.max(0,(+$("zam").value||0)-1);calc()};
+$("zam+").onclick=function(){$("zam").value=Math.min(20,(+$("zam").value||0)+1);calc()};
+$("zam").addEventListener("change",function(){$("zam").value=Math.max(0,Math.min(20,Math.floor(+$("zam").value)||0));calc()});
+
+$("send").onclick=function(){
+  var c=calc();
+  var t="Hello, I am interested in accounting services. My calculation:\n";
+  c.rows.forEach(function(r){t+="- "+r[0]+": "+kc(r[1])+"\n"});
+  t+="Approximately per month: "+kc(c.sum)+"\nAnnual tax return: "+kc(c.typ==="sro"?6000:2500)+"\n";
+  $("zprava").value=t;
+  $("kontakt").scrollIntoView();
+  $("jmeno").focus({preventScroll:true});
+};
+
+/* deadlines */
+var MES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function nextDeadline(now){
+  var t=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),y=now.getFullYear(),m=now.getMonth(),c=[];
+  [0,1].forEach(function(k){c.push(["VAT and control statement",new Date(Date.UTC(y,m+k,25))])});
+  [y,y+1].forEach(function(yy){
+    c.push(["Road tax",new Date(Date.UTC(yy,0,31))]);
+    c.push(["Income tax (on paper)",new Date(Date.UTC(yy,3,1))]);
+    c.push(["Income tax (electronic)",new Date(Date.UTC(yy,4,2))]);
+    c.push(["Income tax (with a tax adviser)",new Date(Date.UTC(yy,6,1))]);
+  });
+  c=c.filter(function(x){return +x[1]>=t}).sort(function(a,b){return a[1]-b[1]});
+  return {name:c[0][0],date:c[0][1],days:Math.round((c[0][1]-t)/864e5)};
+}
+function dny(n){return n===0?"today":n===1?"tomorrow":"in "+n+" days"}
+var nd=nextDeadline(new Date());
+$("next").innerHTML='Next deadline: '+nd.name+' – <span class="hl">'+nd.date.getUTCDate()+NB+MES[nd.date.getUTCMonth()]+NB+nd.date.getUTCFullYear()+'</span> ('+dny(nd.days)+')';
+
+/* form */
+var F=[["jmeno","Please enter your name.",function(v){return v.trim()}],
+["kontakt-in","Please enter an email address or phone number where I can reach you.",function(v){return v.trim()}],
+["zprava","Please tell me what I can help you with.",function(v){return v.trim()}]];
+var EID={"jmeno":"e-jmeno","kontakt-in":"e-kontakt","zprava":"e-zprava"};
+function setErr(id,eid,msg){var e=$(eid),f=$(id);e.hidden=!msg;e.textContent=msg||"";
+  if(msg){f.setAttribute("aria-invalid","true");f.setAttribute("aria-describedby",eid)}else{f.removeAttribute("aria-invalid");f.removeAttribute("aria-describedby")}}
+$("cf").addEventListener("submit",function(ev){
+  ev.preventDefault();var first=null;
+  F.forEach(function(f){var bad=!f[2]($(f[0]).value);setErr(f[0],EID[f[0]],bad?f[1]:"");if(bad&&!first)first=$(f[0])});
+  var k=$("kontakt-in").value.trim();
+  if(k&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k)&&!/^\+?[\d\s]{9,}$/.test(k)){setErr("kontakt-in","e-kontakt","Please enter a valid email address (name@domain.com) or a phone number with nine digits.");if(!first)first=$("kontakt-in")}
+  var bad=!$("souhlas").checked;setErr("souhlas","e-souhlas",bad?"I cannot handle your enquiry without consent to process your data.":"");if(bad&&!first)first=$("souhlas");
+  if(first){first.focus();return}
+  var d=document.createElement("p");d.className="done";d.tabIndex=-1;d.setAttribute("role","status");
+  d.textContent="Thank you, your message would be sent now. This is a demo website, so nothing was sent.";
+  $("form-box").replaceChildren(d);d.focus();
+});
+calc();
+})();
+</script>
+</body>
+</html>
