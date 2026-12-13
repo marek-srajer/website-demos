@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop jobs, Autoservis Pod Viaduktem (demo internal tool)</title>
+<meta name="description" content="Demo of an internal tool: a job board for a small car garage with columns by status and price totals. Demo website, the company is fictional.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#E6E7E3; --white:#fff; --blue:#1F3A5F; --orange:#F26A1B; --orange-d:#C9520D; --ink:#1B1F24;
+  --grey:#9AA0A6; --grey-text:#565C63; --err:#B3261E; --line:#CDCFCA; --panel:#EEEFEC;
+  --head:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 1rem/1.45 var(--body);overflow-wrap:break-word;min-height:100vh;display:flex;flex-direction:column}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:40px;padding:.4rem .9rem;border-radius:8px;border:1px solid var(--line);background:var(--white);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--grey)}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#1B1F24;font-weight:600}
+.btn.primary:hover{background:var(--orange-d);border-color:var(--orange-d);color:#fff}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--grey-text)}
+.btn.quiet:hover{border-color:var(--line)}
+.btn.danger{color:var(--err);border-color:var(--err)}
+.btn[disabled]{opacity:.45;cursor:default}
+
+.top{background:var(--blue);color:#fff}
+.top :focus-visible{outline-color:#fff}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.6rem 1rem;min-height:56px}
+.brand{font:700 1.35rem/1.1 var(--head);margin:0;white-space:nowrap}
+.brand span{font-weight:600;opacity:.8;margin-left:.5rem}
+.search{flex:1 1 20rem;max-width:30rem;margin:0 auto}
+.search input{width:100%;min-height:40px;padding:.4rem .75rem;border-radius:8px;border:1px solid transparent;background:#fff;color:var(--ink)}
+.acts{display:flex;gap:.5rem;margin-left:auto;align-items:center}
+.top .btn.quiet{color:#fff}
+.top .btn.quiet:hover{border-color:rgba(255,255,255,.5)}
+.info{margin:0;padding:.4rem 1rem;font-size:.9rem;color:var(--grey-text);border-bottom:1px solid var(--line);background:var(--panel)}
+
+main{flex:1;padding:.75rem 1rem 0;min-width:0}
+.tabs{display:none}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;align-items:start}
+.col{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.5rem}
+.col.over{border-color:var(--orange);background:#FDEFE5;outline:2px solid var(--orange);outline-offset:-2px}
+.col header{display:flex;align-items:center;flex-wrap:wrap;gap:.1rem .5rem;padding:.15rem .25rem .5rem}
+.col h2{font:700 1.2rem/1.2 var(--head);color:var(--blue);margin:0}
+.badge{min-width:1.5rem;text-align:center;padding:0 .4rem;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.8rem;color:var(--grey-text)}
+.tot{margin-left:auto;font-weight:600;font-size:.9rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;max-height:calc(100vh - 15rem);min-height:4rem;overflow-y:auto}
+.list li.card{min-width:0}
+.card.drag{opacity:.5}
+.cardbtn{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem;cursor:grab;min-width:0}
+.cardbtn:hover{border-color:var(--grey)}
+.r1{display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center;min-width:0}
+.plate{font:600 .85rem/1 var(--mono);border:1.5px solid var(--ink);border-radius:4px;padding:.2rem .35rem;white-space:nowrap;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.car{font-weight:600;min-width:0;flex:1 1 7rem}
+.job{display:block;margin:.3rem 0 .2rem;font-size:.95rem;overflow-wrap:anywhere}
+.r3{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem;color:var(--grey-text)}
+.r3 b{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.due{display:block;font-size:.85rem;color:var(--grey-text);margin-top:.15rem}
+.due.late{color:var(--err);font-weight:600}
+.empty{color:var(--grey-text);text-align:center;padding:1rem .5rem;font-size:.9rem}
+
+.sumrow{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin:.75rem 0 1rem;padding:.6rem .9rem;background:#fff;border:1px solid var(--line);border-radius:10px}
+.sumrow p{margin:0}.sumrow b{font-variant-numeric:tabular-nums}
+
+footer{padding:.9rem 1rem;font-size:.85rem;color:var(--grey-text);border-top:1px solid var(--line)}
+footer p{margin:0}footer a{color:var(--blue)}
+
+dialog{width:calc(100% - 1.5rem);max-width:38rem;max-height:calc(100% - 1.5rem);padding:0;border:0;border-radius:10px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(27,31,36,.55)}
+dialog form,.dlg{padding:1rem 1.1rem 1.1rem}
+dialog h2{font:700 1.5rem/1.1 var(--head);color:var(--blue);margin:0 0 .75rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .8rem}
+.f{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.f.w{grid-column:1/-1}
+.f label{font-size:.9rem;font-weight:500}
+.f input,.f select,.f textarea{width:100%;min-height:40px;padding:.4rem .6rem;border:1px solid var(--grey);border-radius:8px;background:#fff}
+.f textarea{min-height:4.5rem;resize:vertical}
+.f [aria-invalid=true]{border:2px solid var(--err)}
+.err{color:var(--err);font-size:.85rem;min-height:0}
+.moves{display:flex;gap:.5rem;margin-top:.3rem;flex-wrap:wrap}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;align-items:center}
+.bar .sp{margin-left:auto}
+.sure{margin-top:1rem;padding:.7rem;border:1px solid var(--err);border-radius:8px}
+.sure p{margin:0 0 .5rem;font-weight:600}
+.sure .bar{margin:0}
+[hidden]{display:none!important}
+
+@media(max-width:49.99rem){
+  .top .in{gap:.5rem}
+  .search{order:3;flex-basis:100%;max-width:none}
+  .acts{margin-left:auto}
+  .tabs{display:flex;gap:.4rem;margin-bottom:.6rem;overflow-x:auto;padding:3px}
+  .tabs button{min-height:44px;padding:.2rem .8rem;flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.9rem;line-height:1.2;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .tabs button[aria-pressed=true]{border:2px solid var(--blue);font-weight:600}
+  .board{display:block}
+  .col{display:none}
+  .col.sel{display:block}
+  .list{max-height:none}
+  .btn,.f input,.f select,.f textarea{min-height:44px}
+  .cardbtn{min-height:44px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:50rem) and (max-width:70rem){.col h2{font-size:1.05rem}.tot{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <h1 class="brand">Autoservis Pod Viaduktem<span>Workshop jobs</span></h1>
+  <div class="search"><label class="sr" for="q">Search by plate, car or customer</label><input id="q" type="search" placeholder="Search plate, car, customer" autocomplete="off"></div>
+  <div class="acts"><button class="btn primary" id="new" type="button">New job</button><button class="btn quiet" id="reset" type="button">Restore demo data</button></div>
+</div></div>
+<p class="info">Demo of an internal tool. Try dragging a card to another column or opening it. Changes are saved only in your browser.</p>
+<main>
+  <div class="tabs" id="tabs" role="group" aria-label="Job status"></div>
+  <div class="board" id="board"></div>
+  <div class="sumrow" id="sumrow"></div>
+</main>
+<footer><p>Demo website. Autoservis Pod Viaduktem is a fictional company and no jobs are sent anywhere. Designed and built by <a href="https://mareksrajer.cz/en/">Marek Šrajer</a>.</p></footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <form id="form" novalidate>
+    <h2 id="dTitle">Job</h2>
+    <div class="grid">
+      <div class="f"><label for="fSpz">Plate</label><input id="fSpz" name="spz" autocomplete="off"><div class="err" id="eSpz"></div></div>
+      <div class="f"><label for="fAuto">Car</label><input id="fAuto" name="auto" autocomplete="off"><div class="err" id="eAuto"></div></div>
+      <div class="f"><label for="fCust">Customer</label><input id="fCust" name="cust" autocomplete="off"></div>
+      <div class="f"><label for="fTel">Phone</label><input id="fTel" name="tel" type="tel" autocomplete="off"></div>
+      <div class="f w"><label for="fJob">Work</label><input id="fJob" name="job" autocomplete="off"><div class="err" id="eJob"></div></div>
+      <div class="f"><label for="fPrice">Price in CZK</label><input id="fPrice" name="price" inputmode="numeric" autocomplete="off"><div class="err" id="ePrice"></div></div>
+      <div class="f"><label for="fDue">Due date</label><input id="fDue" name="due" type="date"><div class="err" id="eDue"></div></div>
+      <div class="f w"><label for="fStage">Status</label><select id="fStage" name="stage"></select>
+        <div class="moves"><button class="btn" type="button" id="back">Move back</button><button class="btn" type="button" id="fwd">Move forward</button></div></div>
+      <div class="f w"><label for="fNote">Note</label><textarea id="fNote" name="note"></textarea></div>
+    </div>
+    <div class="bar">
+      <button class="btn primary" type="submit">Save</button>
+      <button class="btn" type="button" id="cancel">Cancel</button>
+      <button class="btn danger sp" type="button" id="del">Delete job</button>
+    </div>
+    <div class="sure" id="sure" hidden><p>Really delete?</p><div class="bar"><button class="btn danger" type="button" id="yes">Yes, delete</button><button class="btn" type="button" id="no">No</button></div></div>
+  </form>
+</dialog>
+<dialog id="rdlg" aria-labelledby="rTitle"><div class="dlg">
+  <h2 id="rTitle">Restore demo data?</h2><p>All your changes will be deleted and the original 12 jobs will come back.</p>
+  <div class="bar"><button class="btn primary" type="button" id="ryes">Yes, restore</button><button class="btn" type="button" id="rno">No</button></div>
+</div></dialog>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<script>
+var STAGES=['Enquiry','Waiting for parts','In progress','Done','Invoiced'];
+var KEY='zakazky-demo-en-v1';
+
+/* ---- pure logic ---- */
+function sums(jobs){
+  var byStage={},t,i;
+  STAGES.forEach(function(s){byStage[s]={count:0,total:0};});
+  jobs.forEach(function(j){var b=byStage[j.stage];if(b){b.count++;b.total+=j.price;}});
+  return {byStage:byStage,
+    inProgress:byStage[STAGES[0]].total+byStage[STAGES[1]].total+byStage[STAGES[2]].total,
+    toInvoice:byStage[STAGES[3]].total, invoiced:byStage[STAGES[4]].total};
+}
+function move(jobs,id,stage){
+  var hit=null,rest=[];
+  jobs.forEach(function(j){if(j.id===id)hit=Object.assign({},j,{stage:stage});else rest.push(j);});
+  if(!hit)return jobs.slice();
+  rest.push(hit);return rest; // moved card goes to the end of the list, so of its column
+}
+function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();}
+function matches(job,query){
+  var q=norm(query).trim();if(!q)return true;
+  var h=norm([job.spz,job.car,job.customer].join(' '));
+  return h.indexOf(q)>-1||h.replace(/\s+/g,'').indexOf(q.replace(/\s+/g,''))>-1;
+}
+function isOverdue(job,todayISO){
+  return job.stage!==STAGES[3]&&job.stage!==STAGES[4]&&!!job.due&&job.due<todayISO;
+}
+function isoDate(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x;}
+function plusDays(todayISO,n){var p=todayISO.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n);return isoDate(d);}
+function seedJobs(today){
+  var d=function(n){return plusDays(today,n);},S=STAGES;
+  var r=function(id,spz,car,job,cust,tel,price,due,stage,note){return {id:id,spz:spz,car:car,job:job,customer:cust,phone:tel,price:price,due:due,stage:stage,note:note||''};};
+  return [
+    r(1,'5AB 1234','Škoda Octavia 2.0 TDI','Timing belt and water pump replacement','Petr Novotný','123 456 789',16800,d(-3),S[0],'Customer is waiting for a quote.'),
+    r(2,'3C4 5678','Volkswagen Golf 1.6 TDI','Front brake discs and pads','Jana Svobodová','123 456 790',7400,d(4),S[0]),
+    r(3,'7E2 9012','Ford Fiesta 1.25','Regular service and oil change','Martin Dvořák','123 456 791',3200,d(6),S[0]),
+    r(4,'1AD 3456','Renault Clio 1.5 dCi','Clutch replacement','Eva Černá','123 456 792',14500,d(-1),S[1],'Waiting for the clutch kit from the supplier.'),
+    r(5,'6B7 7890','Hyundai i30 1.4','Exhaust, middle section','Tomáš Procházka','123 456 793',9800,d(3),S[1]),
+    r(6,'2AF 1122','Toyota Yaris 1.33','Wheel alignment and balancing','Lucie Veselá','123 456 794',1200,d(1),S[2]),
+    r(7,'4G5 3344','Škoda Fabia 1.2 TSI','Timing chain replacement','Jiří Horák','123 456 795',38000,d(2),S[2],'The car is on lift no. 2 in the workshop.'),
+    r(8,'8H9 5566','Peugeot 308 1.6 HDi','Injector diagnostics and repair','Marie Králová','123 456 796',12400,d(5),S[2]),
+    r(9,'9AJ 7788','Kia Ceed 1.4','Preparation for the STK technical inspection and emissions test','Karel Marek','123 456 797',2900,d(-2),S[3]),
+    r(10,'0K1 9900','Opel Astra 1.7 CDTI','Rear shock absorber replacement','Alena Pospíšilová','123 456 798',8600,d(0),S[3]),
+    r(11,'5AL 2468','Dacia Duster 1.5 dCi','Wheel bearing replacement','Roman Fiala','123 456 799',5300,d(-6),S[4]),
+    r(12,'3M4 1357','Seat Leon 1.4 TSI','Air conditioning compressor replacement','Zdeňka Sedláčková','123 456 800',21900,d(-9),S[4])
+  ];
+}
+if(typeof module!=='undefined')module.exports={STAGES:STAGES,sums:sums,move:move,matches:matches,isOverdue:isOverdue,seedJobs:seedJobs,plusDays:plusDays,isoDate:isoDate};
+
+/* ---- DOM ---- */
+if(typeof document!=='undefined'){(function(){
+var $=function(s){return document.querySelector(s);};
+var today=isoDate(new Date()),jobs,query='',selStage=0,editId=null,dragId=null;
+var NB=' ';
+function kc(n){return 'CZK'+NB+Number(n).toLocaleString('en-GB');}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dt(iso){var p=iso.split('-');return (+p[2])+NB+MON[+p[1]-1];}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function load(){
+  try{
+    var a=JSON.parse(localStorage.getItem(KEY));
+    if(Array.isArray(a)&&a.every(function(j){return j&&typeof j.id==='number'&&STAGES.indexOf(j.stage)>-1&&typeof j.price==='number'&&typeof j.spz==='string'&&typeof j.due==='string';}))return a;
+  }catch(e){}
+  return seedJobs(today);
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(jobs));}catch(e){}}
+function say(t){var l=$('#live');l.textContent='';setTimeout(function(){l.textContent=t;},30);}
+
+function render(){
+  var vis=jobs.filter(function(j){return matches(j,query);}),s=sums(vis),board=$('#board'),tabs=$('#tabs');
+  board.innerHTML=STAGES.map(function(st,i){
+    var items=vis.filter(function(j){return j.stage===st;}),b=s.byStage[st];
+    return '<section class="col'+(i===selStage?' sel':'')+'" data-stage="'+esc(st)+'" aria-labelledby="h'+i+'"><header><h2 id="h'+i+'">'+esc(st)+'</h2><span class="badge">'+b.count+'</span><span class="tot">'+kc(b.total)+'</span></header><ul class="list">'+
+    (items.length?items.map(card).join(''):'<li class="empty">Nothing here</li>')+'</ul></section>';
+  }).join('');
+  tabs.innerHTML=STAGES.map(function(st,i){return '<button type="button" data-tab="'+i+'" aria-pressed="'+(i===selStage)+'">'+esc(st)+'<span>('+s.byStage[st].count+')</span></button>';}).join('');
+  $('#sumrow').innerHTML='<p>In progress in the workshop: <b>'+kc(s.inProgress)+'</b></p><p>Waiting to be invoiced: <b>'+kc(s.toInvoice)+'</b></p><p>Invoiced: <b>'+kc(s.invoiced)+'</b></p>';
+}
+function card(j){
+  var late=isOverdue(j,today);
+  return '<li class="card" draggable="true" data-id="'+j.id+'"><button type="button" class="cardbtn" data-open="'+j.id+'" aria-haspopup="dialog">'+
+  '<span class="r1"><span class="plate">'+esc(j.spz)+'</span><span class="car">'+esc(j.car)+'</span></span>'+
+  '<span class="job">'+esc(j.job)+'</span>'+
+  '<span class="r3"><span>'+esc(j.customer)+'</span><b>'+kc(j.price)+'</b></span>'+
+  '<span class="due'+(late?' late':'')+'">by '+dt(j.due)+(late?', overdue':'')+'</span></button></li>';
+}
+function moveTo(id,stage){
+  var j=jobs.filter(function(x){return x.id===id;})[0];
+  if(!j||j.stage===stage)return;
+  jobs=move(jobs,id,stage);save();render();say('Job '+j.spz+' moved to '+stage+'.');
+}
+
+/* events */
+$('#q').addEventListener('input',function(e){query=e.target.value;render();});
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;selStage=+b.dataset.tab;render();var t=$('[data-tab="'+selStage+'"]');if(t)t.focus();});
+var board=$('#board');
+board.addEventListener('click',function(e){var b=e.target.closest('[data-open]');if(b)openJob(+b.dataset.open);});
+board.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.card');if(!c)return;dragId=+c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(dragId));});
+board.addEventListener('dragend',function(){dragId=null;render();});
+board.addEventListener('dragover',function(e){var c=e.target.closest('.col');if(!c||dragId===null)return;e.preventDefault();e.dataTransfer.dropEffect='move';Array.prototype.forEach.call(board.querySelectorAll('.col.over'),function(x){if(x!==c)x.classList.remove('over');});c.classList.add('over');});
+board.addEventListener('dragleave',function(e){var c=e.target.closest('.col');if(c&&!c.contains(e.relatedTarget))c.classList.remove('over');});
+board.addEventListener('drop',function(e){var c=e.target.closest('.col');if(!c||dragId===null)return;e.preventDefault();var id=dragId;dragId=null;moveTo(id,c.dataset.stage);});
+
+var dlg=$('#dlg'),F={spz:$('#fSpz'),auto:$('#fAuto'),cust:$('#fCust'),tel:$('#fTel'),job:$('#fJob'),price:$('#fPrice'),due:$('#fDue'),stage:$('#fStage'),note:$('#fNote')};
+F.stage.innerHTML=STAGES.map(function(s){return '<option>'+esc(s)+'</option>';}).join('');
+function clearErr(){['Spz','Auto','Job','Price','Due'].forEach(function(k){$('#e'+k).textContent='';});[F.spz,F.auto,F.job,F.price,F.due].forEach(function(i){i.removeAttribute('aria-invalid');i.removeAttribute('aria-describedby');});}
+function syncMoves(){var i=STAGES.indexOf(F.stage.value);$('#back').disabled=i<=0;$('#fwd').disabled=i>=STAGES.length-1;}
+function openJob(id){
+  var j=id==null?null:jobs.filter(function(x){return x.id===id;})[0];
+  editId=j?j.id:null;clearErr();$('#sure').hidden=true;
+  $('#dTitle').textContent=j?'Job '+j.spz:'New job';
+  F.spz.value=j?j.spz:'';F.auto.value=j?j.car:'';F.cust.value=j?j.customer:'';F.tel.value=j?j.phone:'';F.job.value=j?j.job:'';
+  F.price.value=j?j.price:'';F.due.value=j?j.due:'';F.stage.value=j?j.stage:STAGES[0];F.note.value=j?j.note:'';
+  $('#del').hidden=!j;syncMoves();dlg.showModal();
+}
+$('#new').addEventListener('click',function(){openJob(null);});
+$('#cancel').addEventListener('click',function(){dlg.close();});
+F.stage.addEventListener('change',syncMoves);
+$('#fwd').addEventListener('click',function(){F.stage.selectedIndex=Math.min(STAGES.length-1,F.stage.selectedIndex+1);syncMoves();});
+$('#back').addEventListener('click',function(){F.stage.selectedIndex=Math.max(0,F.stage.selectedIndex-1);syncMoves();});
+$('#del').addEventListener('click',function(){$('#sure').hidden=false;$('#yes').focus();});
+$('#no').addEventListener('click',function(){$('#sure').hidden=true;$('#del').focus();});
+$('#yes').addEventListener('click',function(){
+  var j=jobs.filter(function(x){return x.id===editId;})[0];
+  jobs=jobs.filter(function(x){return x.id!==editId;});save();dlg.close();render();say('Job '+(j?j.spz:'')+' deleted.');
+});
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();clearErr();
+  var bad=[],pr=F.price.value.trim();
+  function chk(ok,el,id,msg){if(!ok){$(id).textContent=msg;el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby',id.slice(1));bad.push(el);}}
+  chk(F.spz.value.trim(),F.spz,'#eSpz','Enter the plate number, for example 5AB 1234.');
+  chk(F.auto.value.trim(),F.auto,'#eAuto','Enter the make and model of the car.');
+  chk(F.job.value.trim(),F.job,'#eJob','Write what work is to be done.');
+  chk(/^\d+$/.test(pr),F.price,'#ePrice','Enter the price as a whole number from 0, without spaces or letters.');
+  chk(F.due.value,F.due,'#eDue','Choose a completion date.');
+  if(bad.length){bad[0].focus();return;}
+  var rec={spz:F.spz.value.trim().toUpperCase(),car:F.auto.value.trim(),customer:F.cust.value.trim(),phone:F.tel.value.trim(),job:F.job.value.trim(),price:+pr,due:F.due.value,note:F.note.value.trim()},stage=F.stage.value;
+  if(editId==null){
+    rec.id=jobs.reduce(function(m,j){return Math.max(m,j.id);},0)+1;rec.stage=stage;jobs=jobs.concat([rec]);
+    say('Job '+rec.spz+' added to '+stage+'.');
+  }else{
+    var old=jobs.filter(function(j){return j.id===editId;})[0],changed=old.stage!==stage;
+    jobs=jobs.map(function(j){return j.id===editId?Object.assign({},j,rec):j;});
+    if(changed){jobs=move(jobs,editId,stage);say('Job '+rec.spz+' moved to '+stage+'.');}else say('Job '+rec.spz+' saved.');
+  }
+  save();dlg.close();render();
+});
+var rd=$('#rdlg');
+$('#reset').addEventListener('click',function(){rd.showModal();});
+$('#rno').addEventListener('click',function(){rd.close();});
+$('#ryes').addEventListener('click',function(){jobs=seedJobs(today);save();query='';$('#q').value='';rd.close();render();say('Demo data restored.');});
+
+jobs=load();render();
+})();}
+</script>
+</body>
+</html>
