@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Na Kopečku café</title>
+<meta name="description" content="A small café on the hill above town. Coffee, homemade cake and a terrace with a view. Tuesday to Sunday.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="container mast__row">
+    <nav class="mast__links" aria-label="Main">
+      <a href="#listek">Menu</a>
+      <a href="#cesta">The way up</a>
+    </nav>
+    <a class="mast__mark" href="#top" aria-label="Na Kopečku, back to top">Na Kopečku</a>
+    <div class="mast__end">
+    <nav class="mast__links mast__links--end" aria-label="Events">
+      <a href="#chystame">What’s on</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="../" hreflang="cs" lang="cs">CZ</a><a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="../de/" hreflang="de" lang="de">DE</a></nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__photo grained" data-slot="hero" data-alt="A white stone cottage café on a grassy hill, the valley and town below in morning haze">
+      <img src="../img/kopec.jpg" alt="A white stone cottage café on a grassy hill, the valley and town below in morning haze" width="1536" height="864" fetchpriority="high">
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="container hero__content">
+      <h1 id="hero-title">Coffee worth climbing the <span class="misreg" data-text="hill">hill</span> for.</h1>
+      <p class="lead">Vyhlídková 12. Open Tuesday to Sunday from the morning.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#cesta">How to get up here</a>
+        <a class="btn btn--secondary" href="#listek">Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cesta" aria-labelledby="cesta-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="cesta-title">Fifteen minutes up the hill</h2>
+        <p>From the church follow the yellow trail marks, uphill all the way. A pram will make it; leave the car in the car park by the cemetery.</p>
+        <p class="note">When it rains, we close an hour early.</p>
+      </div>
+      <div class="sheet">
+        <h3 class="sheet__title">Opening hours</h3>
+        <dl class="rows">
+          <div class="rows__row"><dt>Monday</dt><dd>closed</dd></div>
+          <div class="rows__row rows__row--on"><dt>Tuesday to Friday</dt><dd class="num">8:00 to 18:00</dd></div>
+          <div class="rows__row"><dt>Saturday and Sunday</dt><dd class="num">9:00 to 19:00</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="tento-tyden" aria-labelledby="tyden-title">
+    <div class="container split split--lead">
+      <div class="split__text">
+        <h2 id="tyden-title">This week: quark cake with apricots</h2>
+        <p>Jana bakes one tray of it every morning. When it’s gone, it’s gone for the day.</p>
+        <p class="price">CZK <span class="price__num num">65</span> a slice</p>
+      </div>
+      <figure class="photo">
+        <div class="photo__frame grained" data-slot="kolac" data-alt="A slice of quark cake with apricots and crumble on a plate, a cappuccino beside it">
+          <img src="../img/kolac.jpg" alt="A slice of quark cake with apricots and crumble on a plate, a cappuccino beside it" width="1280" height="960" loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="listek" aria-labelledby="listek-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="listek-title">Menu</h2>
+        <p>Every month a different small roastery picks our beans. The milk comes from the farm below the hill; our plant milk is oat.</p>
+      </div>
+      <div class="sheet">
+        <h3 class="sheet__title">Coffee</h3>
+        <dl class="rows">
+          <div class="rows__row"><dt>Espresso</dt><dd class="num">CZK 55</dd></div>
+          <div class="rows__row"><dt>Cappuccino</dt><dd class="num">CZK 69</dd></div>
+          <div class="rows__row"><dt>Flat white</dt><dd class="num">CZK 75</dd></div>
+          <div class="rows__row"><dt>Filter coffee, a pot for two</dt><dd class="num">CZK 110</dd></div>
+        </dl>
+        <h3 class="sheet__title">With your coffee</h3>
+        <dl class="rows">
+          <div class="rows__row"><dt>Cake of the week</dt><dd class="num">CZK 65</dd></div>
+          <div class="rows__row"><dt>Homemade lemonade with mint</dt><dd class="num">CZK 59</dd></div>
+          <div class="rows__row"><dt>Hot chocolate</dt><dd class="num">CZK 72</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--flush" aria-labelledby="terasa-title">
+    <figure class="container wide">
+      <div class="wide__frame grained" data-slot="terasa" data-alt="The view from the terrace over a wooden railing into a valley of fields and a village, two espressos on the railing">
+        <img src="../img/terasa.jpg" alt="The view from the terrace over a wooden railing into a valley of fields and a village, two espressos on the railing" width="1280" height="960" loading="lazy">
+      </div>
+      <figcaption><h2 id="terasa-title" class="wide__title">The terrace behind the cottage</h2> On a clear day you can see all the way to the ridge.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="chystame" aria-labelledby="chystame-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="chystame-title">What’s on</h2>
+        <p>No need to sign up for anything, just come along.</p>
+      </div>
+      <ol class="dates">
+        <li class="dates__row"><time class="dates__day num" datetime="2026-12-20">20 Dec</time><span>Gingerbread baking with children, from 14:00</span></li>
+        <li class="dates__row"><time class="dates__day num" datetime="2026-12-24">24 Dec</time><span>Christmas Eve, open 9:00 to 12:00</span></li>
+        <li class="dates__row"><time class="dates__day num" datetime="2026-12-31">31 Dec</time><span>New Year’s Eve, open until 15:00</span></li>
+        <li class="dates__row"><time class="dates__day num" datetime="2027-01-23">23 Jan</time><span>Full moon walk up the hill, meet at the church at 19:00</span></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div class="container">
+    <p class="colophon__mark">Na Kopečku</p>
+    <p class="colophon__text">Na Kopečku café, Vyhlídková 12. Tuesday to Friday 8:00 to 18:00, Saturday and Sunday 9:00 to 19:00, closed on Mondays. <a href="#top">Back to top</a></p>
+    <p class="colophon__text">Demo website. The café is fictional and the photos are AI-generated. Designed and built by <a href="https://mareksrajer.cz">Marek Šrajer</a>.</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>
