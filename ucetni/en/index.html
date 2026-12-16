@@ -21,7 +21,7 @@ a{color:var(--green)}
 h1,h2,h3{color:var(--green);margin:0;font-weight:700}
 h1{font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1.05;letter-spacing:-.02em}
 h2{font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.1;letter-spacing:-.01em;margin-bottom:1.5rem}
-p{margin:0 0 1rem;max-width:42rem}
+p{margin:0 0 1rem;max-width:70ch}
 section{padding:4.5rem 0;border-top:1px solid var(--rule)}
 header{padding:1rem 0}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem}
@@ -30,9 +30,14 @@ nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
 nav a,.tel{color:var(--ink);text-decoration:none;padding:.4rem 0}
 nav a:hover,.tel:hover{text-decoration:underline}
 .tel{font-weight:500}
+nav.lang{gap:0}
+nav.lang a{padding:.4rem .5rem;font-size:.9rem;font-weight:500;color:#5C6B64;border-bottom:2px solid transparent}
+nav.lang a:hover{color:var(--green)}
+nav.lang a[aria-current]{color:var(--green);font-weight:700;border-bottom-color:var(--green)}
+@media(max-width:40rem){.tel{display:none}nav.lang{order:1}header nav:not(.lang){order:2;flex-basis:100%}}
 .hero{border-top:1px solid var(--rule);padding:3rem 0 4.5rem}
 .hero .wrap{display:grid;gap:2.5rem}
-@media(min-width:60rem){.hero .wrap{grid-template-columns:1fr 1fr;gap:4rem;align-items:start}}
+@media(min-width:60rem){.hero .wrap{grid-template-columns:1fr 1fr;gap:4rem;align-items:center}}
 .hero p{font-size:1.15rem}
 .phone-big{font-size:1.5rem;font-weight:700;color:var(--green);text-decoration:none}
 .phone-big:hover{text-decoration:underline}
@@ -65,7 +70,7 @@ input[type=range]{width:100%;accent-color:var(--green);margin:.4rem 0 0}
 .total .hl{font-size:1.6rem}
 .once{margin:.75rem 0 1rem}
 /* table */
-table{border-collapse:collapse;width:100%;max-width:56rem}
+table{border-collapse:collapse;width:100%}
 caption{text-align:left;font-weight:700;padding-bottom:.6rem}
 th,td{text-align:left;vertical-align:top;padding:.75rem .5rem .75rem 0;border-bottom:1px solid var(--rule)}
 thead th{border-bottom:2px solid var(--green)}
@@ -74,15 +79,15 @@ td:last-child,thead th:last-child{text-align:right;padding-right:0;width:44%}
 @media(max-width:32rem){td:last-child,thead th:last-child{width:40%}}
 /* deadlines */
 .next{font-size:1.2rem;margin-bottom:1.5rem}
-.dates{margin:0;max-width:56rem}
+.dates{margin:0}
 .dates div{display:grid;gap:.1rem 2rem;padding:.9rem 0;border-bottom:1px solid var(--rule)}
 @media(min-width:48rem){.dates div{grid-template-columns:20rem 1fr}}
 .dates dt{font-weight:700}
 .dates dd{margin:0}
-.when{color:var(--red);font-weight:500}
+.when{color:var(--ink);font-weight:500}
 .note{font-size:.95rem;margin-top:1rem}
 /* steps */
-ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;max-width:48rem}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;max-width:60rem}
 .steps li{counter-increment:s;display:grid;grid-template-columns:2.5rem 1fr;padding:1rem 0;border-bottom:1px solid var(--rule)}
 .steps li::before{content:counter(s);font-weight:700;font-size:1.6rem;color:var(--green);line-height:1.2}
 .steps strong{display:block}
@@ -111,6 +116,7 @@ footer p{max-width:none;margin:0}
 <a href="#ceny">Prices</a><a href="#terminy">Deadlines</a><a href="#start">How we start</a><a href="#kontakt">Contact</a>
 </nav>
 <a class="tel" href="tel:+420123456789">123&nbsp;456&nbsp;789</a>
+<nav class="lang" aria-label="Language"><a href="../">CZ</a><a href="./" aria-current="page">EN</a><a href="../de/">DE</a></nav>
 </div>
 </header>
 
