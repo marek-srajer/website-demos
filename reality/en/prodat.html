@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sell your property | Reality Kořínek</title>
+<meta name="description" content="How we sell, what you get, our commission and a rough price estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Newsreader:wght@500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top" data-page="prodat">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="./">Reality Kořínek</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="nabidka.html">Properties</a>
+      <a href="prodat.html" aria-current="page">Sell with us</a>
+      <a href="o-nas.html">About us</a>
+      <a href="kontakt.html">Contact</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="../prodat.html" hreflang="cs" lang="cs">CZ</a><a href="prodat.html" hreflang="en" lang="en" aria-current="page">EN</a><a href="../de/prodat.html" hreflang="de" lang="de">DE</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-open="Menu" data-close="Close menu">Menu</button>
+  </div>
+</header>
+<main id="main">
+<section class="wrap block">
+  <h1>Sell your property</h1>
+  <div class="kota" aria-hidden="true"></div>
+  <p class="lead">You should not have to watch every detail of a sale yourself. We tell you what a buyer will hold against it before they arrive.</p>
+</section>
+<section class="wrap block" aria-labelledby="steps-h">
+  <div class="sec-head"><h2 id="steps-h">The sale in six steps</h2><div class="kota" aria-hidden="true"></div></div>
+  <ol class="steps steps--6"><li><span class="num">1</span><h3>A no-obligation meeting</h3><p>We come and take a look. It costs nothing and commits you to nothing.</p></li><li><span class="num">2</span><h3>Estimate and agreed price</h3><p>We show you comparable listings and tell you where we see the price and why.</p></li><li><span class="num">3</span><h3>A contract of three months at most</h3><p>If you do not like how we sell, you can walk away after three months.</p></li><li><span class="num">4</span><h3>Documents</h3><p>We arrange the photos, the floor plan and the energy certificate.</p></li><li><span class="num">5</span><h3>Advertising and viewings</h3><p>We write an honest description and attend viewings with you.</p></li><li><span class="num">6</span><h3>Contract and handover</h3><p>We help with the purchase contract, the escrow and the handover of keys.</p></li></ol>
+</section>
+<section class="wrap block two" aria-labelledby="get-h">
+  <div>
+    <div class="sec-head"><h2 id="get-h">What you get</h2><div class="kota" aria-hidden="true"></div></div>
+    <ul class="tick"><li>Photographs of the property</li><li>A floor plan</li><li>An energy certificate (PENB) that we arrange</li><li>A description with both “What we like” and “What to think about”</li><li>Viewings with buyers</li><li>Help with the contract and handover</li></ul>
+  </div>
+  <div>
+    <div class="sec-head"><h2>Commission</h2><div class="kota" aria-hidden="true"></div></div>
+    <p>Commission is 3% of the sale price, at least CZK 60,000. For example, at a price of CZK 5,000,000 it is CZK 150,000. It is paid only after the sale.</p>
+  </div>
+</section>
+<section class="wrap block" id="odhad" aria-labelledby="est-h">
+  <div class="sec-head"><h2 id="est-h">Rough price estimate</h2><div class="kota" aria-hidden="true"></div></div>
+  <p>Choose the type, enter the size and pick the condition and location. You get a range from–to.</p>
+  <form class="panel estimate" id="estimate" data-estimate novalidate>
+    <div class="field"><label for="e-kind">Type</label><select id="e-kind" name="kind"><option value="byt">Flat</option><option value="dum">House</option><option value="chalupa">Cottage</option><option value="pozemek">Plot</option></select></div>
+    <div class="field"><label for="e-area">Area (m²), for a plot the plot area</label><input id="e-area" name="area" type="number" inputmode="numeric" min="1" step="1" required data-req data-kind="number"></div>
+    <div class="field"><label for="e-cond">Condition</label><select id="e-cond" name="cond"><option value="novy">New build or fully renovated</option><option value="dobry">Good, well kept</option><option value="puvodni">Original condition</option><option value="oprava">Needs repair</option></select></div>
+    <div class="field"><label for="e-loc">Location</label><select id="e-loc" name="loc"><option value="mesto">Town</option><option value="okraj">Edge of town</option><option value="vesnice">Village</option></select></div>
+    <div class="field field--btn"><button class="btn" type="submit">Work out an estimate</button></div>
+  </form>
+  <div class="panel result" id="est-result" aria-live="polite" hidden></div>
+  <p class="muted">This is only a rough estimate from fixed constants. It does not replace a viewing or a valuation.</p>
+</section>
+<section class="wrap block" aria-labelledby="form-h">
+  <div class="sec-head"><h2 id="form-h">I would like a no-obligation meeting</h2><div class="kota" aria-hidden="true"></div></div>
+  <p>Tell us where the property is and how to reach you.</p>
+  <form class="panel form" id="sell-form" data-form novalidate>
+  <div class="field"><label for="s-name">Name <span class="req">(required)</span></label><input id="s-name" name="name" type="text" autocomplete="name" data-req></div>
+  <div class="field"><label for="s-email">Email <span class="req">(required)</span></label><input id="s-email" name="email" type="email" autocomplete="email" inputmode="email" data-kind="email" data-req></div>
+  <div class="field"><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-kind="phone"></div>
+  <div class="field"><label for="s-place">Property address</label><input id="s-place" name="place" type="text"></div>
+  <div class="field field--wide"><label for="s-msg">Message</label><textarea id="s-msg" name="message" rows="4"></textarea></div>
+  <div class="form-foot"><button class="btn" type="submit">Send</button><p class="muted">Demo form: nothing is sent or saved.</p></div>
+</form>
+<div class="panel thanks" data-thanks hidden role="status" tabindex="-1"></div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Reality Kořínek, Husova 12, Lipnice. Mon–Thu 9–17, Fri 9–14, otherwise by arrangement. <a href="#top">Back to top</a></p>
+    <p>Demo website. Reality Kořínek is a fictional company, the phone number and email do not exist and the photos are AI-generated. Designed and built by <a href="https://mareksrajer.cz">Marek Šrajer</a>.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

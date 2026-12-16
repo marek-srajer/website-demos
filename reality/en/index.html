@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reality Kořínek, a family estate agency</title>
+<meta name="description" content="A small family estate agency. We describe houses, flats and plots the way they really look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500&family=Newsreader:wght@500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="top" data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="./">Reality Kořínek</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="nabidka.html">Properties</a>
+      <a href="prodat.html">Sell with us</a>
+      <a href="o-nas.html">About us</a>
+      <a href="kontakt.html">Contact</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="../" hreflang="cs" lang="cs">CZ</a><a href="./" hreflang="en" lang="en" aria-current="page">EN</a><a href="../de/" hreflang="de" lang="de">DE</a></nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-open="Menu" data-close="Close menu">Menu</button>
+  </div>
+</header>
+<main id="main">
+<section class="wrap hero">
+  <h1>We sell houses and flats the way they really look</h1>
+  <p class="lead">Next to what we like, every listing says what to think about: a damp cellar, stairs without a lift, noise from the road.</p>
+  <p class="actions"><a class="btn" href="nabidka.html">View the properties</a><a class="btn btn--ghost" href="prodat.html">I want to sell</a></p>
+</section>
+<div class="wrap"><figure class="hero-photo"><img src="../img/vila.jpg" width="1200" height="800" alt="A family house with a lime tree by the entrance and a garden"></figure></div>
+<section class="wrap block" aria-labelledby="quick-h">
+  <form class="panel quick" action="nabidka.html" method="get" data-quick>
+    <h2 id="quick-h" class="quick-h">Quick search</h2>
+    <div class="field"><label for="q-druh">Type</label><select id="q-druh" name="druh"><option value="">All types</option><option value="dum">House</option><option value="byt">Flat</option><option value="chalupa">Cottage</option><option value="pozemek">Plot</option></select></div>
+    <div class="field"><label for="q-nabidka">Sale or rent</label><select id="q-nabidka" name="nabidka"><option value="">Sale and rent</option><option value="prodej">For sale</option><option value="pronajem">To rent</option></select></div>
+    <div class="field"><label for="q-cena">Price up to</label><select id="q-cena" name="cena"><option value="">No limit</option><option value="3000000">up to CZK 3,000,000</option><option value="5000000">up to CZK 5,000,000</option><option value="7000000">up to CZK 7,000,000</option><option value="10000000">up to CZK 10,000,000</option></select></div>
+    <div class="field field--btn"><button class="btn" type="submit">Search</button></div>
+  </form>
+</section>
+<section class="wrap block" aria-labelledby="latest-h">
+  <div class="sec-head"><h2 id="latest-h">Newest listings</h2><div class="kota" aria-hidden="true"></div></div>
+  <ul class="cards" data-latest></ul>
+  <noscript><p>The listings load with a script. Please turn on JavaScript, or call us on 777 123 456.</p></noscript>
+  <p class="more"><a href="nabidka.html">All listings</a></p>
+</section>
+<section class="wrap block" aria-labelledby="how-h">
+  <div class="sec-head"><h2 id="how-h">How we sell</h2><div class="kota" aria-hidden="true"></div></div>
+  <ol class="steps steps--4"><li><span class="num">1</span><h3>We look at the property</h3><p>We walk through the house or flat and tell you what is good and what buyers will like less.</p></li><li><span class="num">2</span><h3>We prepare the papers</h3><p>We arrange the photos, the floor plan and the energy performance certificate.</p></li><li><span class="num">3</span><h3>We offer and show it</h3><p>We write the advert honestly, including what to think about. We come to viewings with you.</p></li><li><span class="num">4</span><h3>We see it through</h3><p>We help with the contract and the handover. You pay commission only after the sale.</p></li></ol>
+  <p class="comm">Commission is 3% of the sale price, at least CZK 60,000. It is paid only after the sale, and the contract lasts three months at most.</p>
+</section>
+<section class="wrap block est-link">
+  <div class="panel">
+    <h2>What might your property be worth?</h2>
+    <p>A rough estimate from type, size, condition and location.</p>
+    <p><a class="btn btn--ghost" href="prodat.html#odhad">Work out an estimate</a></p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Reality Kořínek, Husova 12, Lipnice. Mon–Thu 9–17, Fri 9–14, otherwise by arrangement. <a href="#top">Back to top</a></p>
+    <p>Demo website. Reality Kořínek is a fictional company, the phone number and email do not exist and the photos are AI-generated. Designed and built by <a href="https://mareksrajer.cz">Marek Šrajer</a>.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
